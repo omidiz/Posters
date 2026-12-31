@@ -26,7 +26,7 @@ Every picture, dot and sound is made by code.
 
 | Folder | Contents |
 |---|---|
-| [`posters/`](posters) | 16 A3 posters, as PNG and as PDF for printing |
+| [`posters/`](posters) | 16 A3 posters, as PNG (3369 × 4761) and as PDF for printing |
 | [`social/`](social) | Eight of the posters as a post (1080 × 1350) and a story (1080 × 1920) |
 | [`teasers/`](teasers) | Ten 10-second vertical videos with sound (1080 × 1920, 30 fps), each with a cover image |
 | [`source/`](source) | The code that draws all of the above |

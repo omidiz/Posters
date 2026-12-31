@@ -5,7 +5,7 @@ const face = (n, f, w) => `@font-face{font-family:'${n}';font-weight:${w};src:ur
 const css = face('Modak', 'modak', 400) + face('Asap Condensed', 'asap-condensed-latin-500-normal', 500) + face('Asap Condensed', 'asap-condensed-latin-700-normal', 700);
 const A3 = { Main: '01-wax', Sardine: '02-sardine-supper', LateShow: '03-late-show', Ripe: '04-ripe', Sunny: '05-sunny', Spiky: '06-spiky', YourMove: '07-your-move', Dance: '08-dance-till-ten', Loud: '09-loud-gig', LowNotes: '10-low-notes-concert', Macbeth: '11-macbeth-theatre', HaHa: '12-ha-ha-comedy', PlainTalk: '13-plain-talk-conference', Knotty: '14-knotty-conference', Look: '15-look-exhibition', BookFair: '16-book-fair' };
 const SOCIAL = { Loud: 'loud', LowNotes: 'low-notes', Macbeth: 'macbeth', HaHa: 'ha-ha', PlainTalk: 'plain-talk', Knotty: 'knotty', Look: 'look', BookFair: 'book-fair' };
-const jobs = Object.entries(A3).map(([page, out]) => ({ page, out: `posters/${out}`, w: 1123, h: 1587, scale: 2, pdf: true }));
+const jobs = Object.entries(A3).map(([page, out]) => ({ page, out: `posters/${out}`, w: 1123, h: 1587, scale: 3, pdf: true }));
 for (const [page, out] of Object.entries(SOCIAL)) for (const [kind, h] of [['Post', 1350], ['Story', 1920]])
   jobs.push({ page: page + kind, out: `social/${out}-${kind.toLowerCase()}`, w: 1080, h, scale: 1 });
 
