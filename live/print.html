@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Print</title><style>body{margin:0}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { mount } from './live.js';
+const q = new URLSearchParams(location.search), c = document.getElementById('c');
+try { const p = await mount(c, q.get('id'), { seed: +(q.get('seed') ?? 7), scale: +(q.get('scale') ?? 1), still: true }); const t = performance.now(); p.frame(0); window.done = 'ok ' + Math.round(performance.now() - t); } catch (e) { window.done = String(e.stack); }
+</script>

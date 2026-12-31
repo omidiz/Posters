@@ -2,3 +2,5 @@ numpy
 numba
 scipy
 Pillow
+fonttools
+brotli

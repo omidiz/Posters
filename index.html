@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tallow Street Hall posters</title>
-<meta name="description" content="Sixteen halftone posters and ten animated teasers for the events of a hall that doesn't exist. All drawn in code.">
-<meta property="og:title" content="Tallow Street Hall posters">
-<meta property="og:description" content="Sixteen halftone posters and ten animated teasers, all drawn in code.">
+<title>Posters by Hossein Omidi</title>
+<meta name="description" content="Twenty-two posters drawn by code: six live ones for events nobody organised, and sixteen for a hall that doesn't exist.">
+<meta property="og:title" content="Posters by Hossein Omidi">
+<meta property="og:description" content="Twenty-two posters drawn by code. Six of them are live.">
 <meta property="og:image" content="https://omidiz.github.io/Posters/assets/share.jpg">
 <meta property="og:url" content="https://omidiz.github.io/Posters/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,10 +16,10 @@
 @font-face{font-family:Modak;src:url(assets/fonts/modak.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Asap;font-weight:500;src:url(assets/fonts/asap-condensed-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Asap;font-weight:700;src:url(assets/fonts/asap-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#17130f;--yellow:#ffd23f;--pink:#ff9ccb;--blue:#2337c8;--mint:#9fe3c4;--green:#0b6b42;--red:#e8331a;--side:max(5vw,16px)}
+:root{color-scheme:light;--ink:#17130f;--yellow:#ffd23f;--pink:#ff9ccb;--blue:#2337c8;--mint:#9fe3c4;--green:#0b6b42;--red:#e8331a;--side:max(5vw,16px);--hero:#f0bd86;--hero-ink:#8a3b1c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--pink);color:var(--ink);font:500 20px/1.4 Asap,"Arial Narrow",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--hero);color:var(--ink);font:500 20px/1.4 Asap,"Arial Narrow",sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2{font-family:Modak,system-ui,sans-serif;font-weight:400;line-height:.86;text-wrap:balance}
 h1{font-size:clamp(60px,10.6vw,190px);color:var(--blue)}
@@ -31,9 +31,31 @@ img,video{display:block;max-width:100%}
 section,footer{padding:clamp(48px,7vw,112px) var(--side)}
 .lede{font-size:clamp(20px,1.9vw,27px);line-height:1.32;max-width:34em}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34vw,56svh));column-gap:4vw;padding-left:var(--side);min-height:min(100svh,1000px);overflow:clip}
-.hero>div{padding-block:clamp(28px,4vw,60px);display:flex;flex-direction:column;gap:clamp(24px,3vw,44px);align-self:stretch;justify-content:space-between}
-.hero video{width:100%;height:100%;max-height:1000px;object-fit:cover;background:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4vw;padding-left:var(--side);height:max(100svh,600px);max-height:1200px;background:var(--hero);color:var(--hero-ink);transition:background .5s,color .5s;overflow:clip}
+.hero>div:first-child{padding-block:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:24px;justify-content:space-between}
+.hero h1{color:inherit;line-height:.95;white-space:nowrap}
+.hero :focus-visible{outline-color:currentColor}
+#lead{position:relative;height:100%;aspect-ratio:1123/1587;max-width:52vw;overflow:hidden;background:var(--hero)}
+#lead>*{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;aspect-ratio:1123/1587;touch-action:pan-y;animation:come .4s}
+@keyframes come{from{opacity:0}}
+.pick{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:20px;font-weight:700}
+.pick button{min-height:44px;opacity:.78}.pick button:hover,.pick [aria-current=true]{opacity:1}
+.pick [aria-current=true]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.3em}
+.pill{min-height:46px;padding:0 20px;border-radius:23px;background:var(--ink);color:#fff;font-weight:700}
+.pill:hover{background:#4a40d4}
+[hidden]{display:none!important}
+
+.new{background:#fff}
+.new h2{font-family:"Live Syne",Modak,sans-serif;font-size:clamp(30px,6.6vw,108px);line-height:1;letter-spacing:-.02em}
+.new .lede{margin-top:22px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(16px,2.4vw,38px);margin-top:clamp(32px,4vw,60px)}
+.sheet{position:relative;aspect-ratio:1123/1587;box-shadow:0 1px 3px #0003,0 18px 40px -18px #0006}
+.sheet>*{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.six h3{font-size:42px;font-weight:400;line-height:1.1;margin:20px 0 2px}
+.six .pill{margin-top:14px}
+.sorts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sorts button{min-height:46px;padding:0 20px;border-radius:23px;border:2px solid #fff;font-weight:700}
+.sorts [aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700;font-size:22px}
 .links a{padding-block:8px}
 
@@ -78,7 +100,9 @@ footer :focus-visible{outline-color:var(--yellow)}
 dialog{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
 dialog::backdrop{background:var(--ink)}
 dialog[open]{display:grid;grid-template-columns:minmax(0,auto) minmax(0,320px);justify-content:center;align-items:center;gap:clamp(20px,4vw,64px);padding:24px var(--side);overflow:auto}
-dialog #bigFull{padding:0;cursor:zoom-in}
+dialog #bigFull{padding:0;cursor:zoom-in;position:relative}
+dialog canvas{position:absolute;inset:0;width:100%;height:100%;cursor:default;touch-action:none}
+#make{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#make .pill{background:var(--yellow);color:var(--ink)}
 dialog img,dialog video{height:calc(100svh - 48px);width:auto;background:var(--ink)}
 dialog video{aspect-ratio:9/16}
 dialog h3{font:400 58px/.9 Modak,system-ui,sans-serif;color:var(--yellow)}
@@ -90,136 +114,68 @@ dialog :focus-visible{outline-color:var(--pink)}
 
 @media(max-width:900px){.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.press{grid-template-columns:minmax(0,1fr)}
 dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center}dialog img{height:auto;max-height:72svh}dialog video{height:min(74svh,160vw)}dialog>div{width:100%;max-width:420px}}
-@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr);padding-inline:0}.hero>div{padding-inline:var(--side);padding-bottom:28px}.hero video{height:auto;aspect-ratio:1}.reel{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:23.5vw}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:900px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px),(max-aspect-ratio:1/1){.hero{height:auto;max-height:none;grid-template-columns:minmax(0,1fr);padding-inline:0}.hero>div:first-child{padding-inline:var(--side);padding-bottom:20px}#lead{width:100%;height:auto;max-width:none}}
+@media(max-width:700px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}.six{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
   <div>
-    <nav class="links" aria-label="Page"><a href="#films">Teasers</a><a href="#wall">Posters</a><a href="#press">Halftone</a><a href="https://github.com/omidiz/Posters">Source on GitHub</a></nav>
-    <h1>Tallow Street Hall</h1>
-    <p class="lede">Sixteen posters and ten animated teasers for a hall that doesn’t exist: a cactus swap, a sardine supper, a two-day conference on saying it clearly. Every picture, dot and sound is made by code.</p>
+    <nav class="links" aria-label="Page"><a href="#new">New</a><a href="#films">Teasers</a><a href="#wall">The hall</a><a href="https://github.com/omidiz/Posters">Source on GitHub</a></nav>
+    <h1 id="title"><span>Posters</span></h1>
+    <div>
+      <p class="lede">Two series by Hossein Omidi. Six for events nobody organised, sixteen for a hall that doesn’t exist. Code draws every one, and the one on this screen is being drawn now. <b id="hint"></b></p>
+      <div class="pick" id="pick" role="group" aria-label="Choose the poster shown here"></div>
+    </div>
   </div>
-  <video id="lead" src="teasers/sunny.mp4" poster="assets/teasers/sunny.webp" muted loop playsinline preload="metadata" aria-label="The Sunny teaser, playing without sound: a sunrise turns into a fried egg"></video>
+  <div id="lead"><img src="assets/live/low-tide.webp" alt="" width="1123" height="1587"></div>
 </header>
+
+<section class="new" id="new">
+  <h2>Happening anyway</h2>
+  <p class="lede">Low tide, starlings, thunder, frost. Good events with no organiser and no tickets, so nobody made them a poster. These six draw themselves while you watch, and they notice you.</p>
+  <div class="six" id="six"></div>
+</section>
 
 <section class="films" id="films">
   <h2>Ten of them move</h2>
-  <p class="lede">Ten seconds each, made for phone screens. They have sound, so turn it on.</p>
+  <p class="lede">Teasers for the hall’s events, ten seconds each, made for phone screens. They have sound, so turn it on.</p>
   <div class="reel" id="reel"></div>
 </section>
 
 <section class="wall-head" id="wall">
-  <h2>All sixteen</h2>
-  <p class="lede">All A3. Pick one to see it large, print it, or get the social versions.</p>
+  <h2>Tallow Street Hall</h2>
+  <p class="lede">Sixteen events at a hall that doesn’t exist, from a sardine supper to a conference on hard problems. Pick one to see it large or print it.</p>
+  <div class="sorts" id="sorts" role="group" aria-label="Arrange the posters"><button data-how="order" aria-pressed="true">In order</button><button data-how="colour" aria-pressed="false">By colour</button><button data-how="shuffle" aria-pressed="false">Shuffle</button></div>
 </section>
 <div class="wall" id="grid"></div>
 
 <section class="press" id="press">
   <div>
     <h2>It’s all dots</h2>
-    <p class="lede">Each picture starts as a shaded shape. A turned grid then swaps every shade for dots: small where it’s light, large enough to merge where it’s dark. The colour underneath sits a little out of line, the way cheap print does.</p>
+    <p class="lede">Each picture starts as a shaded shape. A turned grid then swaps every shade for dots: small where it’s light, large enough to merge where it’s dark. The colour underneath sits a little out of line, the way cheap print does. Move over the ball to move the light.</p>
     <label for="cell">Dot spacing <output id="cellOut"></output><input id="cell" type="range" min="6" max="46" value="18"></label>
     <label for="turn">Screen angle <output id="turnOut"></output><input id="turn" type="range" min="0" max="90" value="22"></label>
     <label for="slip">Out of line by <output id="slipOut"></output><input id="slip" type="range" min="0" max="40" value="9"></label>
   </div>
-  <canvas id="dots" role="img" aria-label="A shaded tomato-like ball printed in two inks, redrawn as you move the sliders"></canvas>
+  <canvas id="dots" role="img" aria-label="A shaded ball printed in two inks, redrawn as you move the sliders or the light"></canvas>
 </section>
 
 <footer>
   <div>
     <h2>That’s the lot</h2>
-    <p>A project by Hossein Omidi. The hall, dates and prices are invented. The type is Modak and Asap Condensed, both under the SIL Open Font License.</p>
+    <p>A project by Hossein Omidi. The hall, its dates and prices are invented; the tide is real. The typefaces are free and open, and their licences are with the source.</p>
   </div>
   <nav class="links" aria-label="More"><a href="https://github.com/omidiz/Posters">Source on GitHub</a><a href="https://github.com/omidiz">More projects</a><a href="#top">Back to top</a></nav>
 </footer>
 
-<dialog id="big" aria-labelledby="bigName"><a id="bigFull" aria-label="Open the full-size picture"><img id="bigImg" alt="" width="3369" height="4761"></a><div><h3 id="bigName"></h3><p id="bigText"></p><div id="bigLinks"></div><nav><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></nav></div></dialog>
+<dialog id="big" aria-labelledby="bigName"><a id="bigFull" aria-label="Open the full-size picture"><img id="bigImg" alt="" width="3369" height="4761"></a><div><h3 id="bigName"></h3><p id="bigText"></p><div id="make"><button class="pill" id="again">Draw another</button><button class="pill" id="keep">Save this one</button></div><div id="bigLinks"></div><nav><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></nav></div></dialog>
 
 <dialog id="film" aria-labelledby="filmName"><div><h3 id="filmName"></h3><p id="filmText"></p><a id="filmFile" download>Download the video, 1080 × 1920</a><nav><button id="filmShut">Close</button></nav></div></dialog>
 
-<script>
-{
-const $=id=>document.getElementById(id);
-const films=[
-['spiky','Spiky','A balloon drifts far too close to a cactus.'],
-['macbeth','Macbeth','Something wicked this way comes, and it drips.'],
-['ha-ha','Ha ha','A banana walks into a hall…'],
-['low-notes','Low notes','Low, lower, even lower, lowest. Then the bow comes in.'],
-['sunny','Sunny','A sunrise that turns out to be breakfast.'],
-['look','Look','“Don’t”, it says. You will.'],
-['loud','Loud','It opens very quietly. That doesn’t last.'],
-['knotty','Knotty','It’s easy. Under, over, under, done!'],
-['plain-talk','Plain talk','A wall of jargon meets a microphone and loses.'],
-['book-fair','Book fair','One more book on the pile can’t hurt.']];
-$('reel').innerHTML=films.map(([f,n,t])=>`<article><div class="film"><img src="assets/teasers/${f}.webp" alt="" loading="lazy" width="1080" height="1920"><button data-f="${f}" aria-label="Play the ${n} teaser, with sound"></button><i></i></div><h3>${n}</h3><p>${t}</p></article>`).join('');
-let now=null;
-const stop=()=>{if(now){now.remove();now=null}};
-$('reel').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b)return;
-  const [f,n,t]=films.find(x=>x[0]===b.dataset.f),v=document.createElement('video');
-  stop(); $('lead').pause();
-  Object.assign(v,{src:`teasers/${f}.mp4`,controls:true,playsInline:true,poster:`assets/teasers/${f}.webp`});
-  $('filmName').textContent=n; $('filmText').textContent=t; $('filmFile').href=`teasers/${f}.mp4`;
-  $('film').prepend(v); now=v; $('film').showModal(); v.play().catch(()=>{});
-});
-$('filmShut').onclick=()=>$('film').close();
-$('film').addEventListener('close',()=>{stop(); if($('lead').getBoundingClientRect().bottom>0&&!$('lead').controls)$('lead').play().catch(()=>{})});
-
-const posters=[
-['01-wax','Wax','Record fair. Forty crates, two listening decks and a warning to bring a bag.'],
-['02-sardine-supper','Sardine supper','Grilled over charcoal in the yard, with bread, lemon and one long table.'],
-['03-late-show','Late show','Two films outdoors, under a full moon.'],
-['04-ripe','Ripe','Tomato day. Bring one you grew, taste forty you didn’t.'],
-['05-sunny','Sunny','A big breakfast, from 8 until noon.'],
-['06-spiky','Spiky','Cactus swap. Bring a cutting, leave with another.'],
-['07-your-move','Your move','Chess night, with one pawn that stands out.'],
-['08-dance-till-ten','Dance till ten','An early disco for all ages.'],
-['09-loud-gig','Loud','Three bands and free earplugs.','loud'],
-['10-low-notes-concert','Low notes','Four cellos, one evening.','low-notes'],
-['11-macbeth-theatre','Macbeth','Ninety minutes. No interval, no mercy.','macbeth'],
-['12-ha-ha-comedy','Ha ha','Six stand-ups, ten minutes each, one gong.','ha-ha'],
-['13-plain-talk-conference','Plain talk','A two-day conference on saying it clearly.','plain-talk'],
-['14-knotty-conference','Knotty','Mathematicians, weavers and engineers compare notes.','knotty'],
-['15-look-exhibition','Look','Forty photographs of one street.','look'],
-['16-book-fair','Book fair','New, second-hand and handmade.','book-fair']];
-$('grid').innerHTML=posters.map(([f,n],i)=>`<button data-i="${i}" aria-label="Open the ${n} poster"><img src="assets/posters/${f}.webp" alt="" loading="lazy" width="1200" height="1696"></button>`).join('');
-let at=0;
-const show=i=>{
-  at=(i+posters.length)%posters.length; const [f,n,t,s]=posters[at];
-  const full=new Image(),me=at; $('bigImg').src=`assets/posters/${f}.webp`; full.src=`assets/posters/full/${f}.webp`; full.decode().then(()=>{if(at===me)$('bigImg').src=full.src}).catch(()=>{}); $('bigFull').href=`posters/${f}.png`; $('bigImg').alt=`${n} poster`; $('bigName').textContent=n; $('bigText').textContent=t;
-  $('bigLinks').innerHTML=`<a href="posters/${f}.pdf">A3 PDF for printing</a><a href="posters/${f}.png">Full-size PNG, 3369 × 4761</a>`+(s?`<a href="social/${s}-post.png">Social post</a><a href="social/${s}-story.png">Story</a>`:'');
-  $('big').scrollTop=0; if(!$('big').open)$('big').showModal();
-};
-$('grid').addEventListener('click',e=>{const b=e.target.closest('button'); if(b)show(+b.dataset.i)});
-$('prev').onclick=()=>show(at-1); $('next').onclick=()=>show(at+1); $('shut').onclick=()=>$('big').close();
-$('big').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1); if(e.key==='ArrowRight')show(at+1)});
-
-const cv=$('dots'),g=cv.getContext('2d');
-const draw=()=>{
-  const cell=+$('cell').value,deg=+$('turn').value,slip=+$('slip').value,S=cv.width=cv.height=Math.min(1400,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1)));
-  $('cellOut').textContent=cell; $('turnOut').textContent=deg+'°'; $('slipOut').textContent=slip;
-  const k=S/700,a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),R=265,X=350,Y=350;
-  g.scale(k,k); g.fillStyle='#9fe3c4'; g.fillRect(0,0,700,700);
-  g.fillStyle='#ff9ccb'; g.beginPath(); g.arc(X+slip,Y+slip*.8,R,0,7); g.fill();
-  g.save(); g.beginPath(); g.arc(X,Y,R,0,7); g.clip(); g.fillStyle='#2337c8'; g.beginPath();
-  const n=Math.ceil(R/cell)+2;
-  for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
-    const x=(i*c-j*s)*cell,y=(i*s+j*c)*cell,d=Math.hypot(x,y)/R; if(d>1.12)continue;
-    const z=Math.sqrt(Math.max(0,1-d*d)),l=Math.max(0,-.5*x/R-.6*y/R+.62*z),shade=Math.min(1,Math.max(0,1.02-l*1.12)),r=cell*.74*Math.sqrt(shade);
-    if(r>.4){g.moveTo(X+x+r,Y+y); g.arc(X+x,Y+y,r,0,7)}
-  }
-  g.fill(); g.restore();
-};
-for(const id of ['cell','turn','slip'])$(id).addEventListener('input',draw);
-const ro=new ResizeObserver(draw); ro.observe(cv);
-
-const lead=$('lead');
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const io=new IntersectionObserver(([e])=>{e.isIntersecting&&!now?lead.play().catch(()=>{}):lead.pause()}); io.observe(lead);
-}else lead.controls=true;
-}
-</script>
+<script type="module" src="site.js"></script>
+<noscript><style>.films,.six,.wall-head,.press{display:none}</style></noscript>
 </body>
 </html>
