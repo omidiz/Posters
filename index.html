@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallow Street Hall posters</title>
+<meta name="description" content="Sixteen halftone posters and ten animated teasers for the events of a hall that doesn't exist. All drawn in code.">
+<meta property="og:title" content="Tallow Street Hall posters">
+<meta property="og:description" content="Sixteen halftone posters and ten animated teasers, all drawn in code.">
+<meta property="og:image" content="https://omidiz.github.io/Posters/assets/share.jpg">
+<meta property="og:url" content="https://omidiz.github.io/Posters/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/modak.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Modak;src:url(assets/fonts/modak.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Asap;font-weight:500;src:url(assets/fonts/asap-condensed-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Asap;font-weight:700;src:url(assets/fonts/asap-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#17130f;--yellow:#ffd23f;--pink:#ff9ccb;--blue:#2337c8;--mint:#9fe3c4;--green:#0b6b42;--red:#e8331a;--side:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pink);color:var(--ink);font:500 20px/1.4 Asap,"Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Modak,system-ui,sans-serif;font-weight:400;line-height:.86;text-wrap:balance}
+h1{font-size:clamp(60px,10.6vw,190px);color:var(--blue)}
+h2{font-size:clamp(52px,7.6vw,120px)}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+section,footer{padding:clamp(48px,7vw,112px) var(--side)}
+.lede{font-size:clamp(20px,1.9vw,27px);line-height:1.32;max-width:34em}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34vw,56svh));column-gap:4vw;padding-left:var(--side);min-height:min(100svh,1000px);overflow:clip}
+.hero>div{padding-block:clamp(28px,4vw,60px);display:flex;flex-direction:column;gap:clamp(24px,3vw,44px);align-self:stretch;justify-content:space-between}
+.hero video{width:100%;height:100%;max-height:1000px;object-fit:cover;background:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700;font-size:22px}
+.links a{padding-block:8px}
+
+.films{background:var(--red);color:#fff}
+.films .lede{margin-top:20px}
+.reel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(28px,3.2vw,48px) clamp(12px,1.6vw,26px);margin-top:clamp(32px,4vw,60px)}
+.film{position:relative;aspect-ratio:9/16;background:var(--ink)}
+.film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film i{inset:auto auto 2.2% 4.5%;width:auto;height:10%;aspect-ratio:1;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #fff;transition:transform .18s}
+.film i::after{content:"";position:absolute;inset:27% 24% 27% 36%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.film button:hover+i,.film button:focus-visible+i{transform:scale(1.14)}
+.film i{pointer-events:none}
+.films :focus-visible{outline-color:var(--yellow)}
+.reel h3{font:400 30px/1 Modak,system-ui,sans-serif;margin:14px 0 4px}
+.reel p{font-size:18px;line-height:1.3}
+
+.wall-head{background:var(--ink);color:#fff}
+.wall-head h2{color:var(--yellow)}
+.wall-head .lede{margin-top:20px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink)}
+.wall button{overflow:hidden;aspect-ratio:1123/1587}
+.wall img{width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wall button:hover img{transform:scale(1.045)}
+.wall :focus-visible{outline-color:var(--yellow);outline-offset:-8px}
+
+.press{background:var(--yellow);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,88px);align-items:center}
+.press h2{color:var(--red)}
+.press canvas{width:100%;aspect-ratio:1;display:block;background:var(--mint)}
+.press .lede{margin:22px 0 28px}
+label{display:grid;grid-template-columns:1fr auto;font-weight:700;margin-top:14px}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:8px;background:var(--ink);border-radius:4px}
+input::-moz-range-track{height:8px;background:var(--ink);border-radius:4px}
+input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--red);border:5px solid var(--ink)}
+input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--red);border:5px solid var(--ink)}
+
+footer{background:var(--green);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px 60px}
+footer h2{color:var(--pink)}
+footer p{margin-top:18px;max-width:32em}
+footer :focus-visible{outline-color:var(--yellow)}
+
+dialog{border:0;padding:0;margin:auto;background:none;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,auto) minmax(0,320px);justify-content:center;align-items:center;gap:clamp(20px,4vw,64px);padding:24px var(--side);overflow:auto}
+dialog>img{max-height:calc(100svh - 48px);width:auto}
+dialog h3{font:400 58px/.9 Modak,system-ui,sans-serif;color:var(--yellow)}
+dialog p{margin:14px 0 22px}
+dialog a{display:block;padding-block:9px;font-weight:700}
+dialog nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+dialog nav button{min-height:46px;padding:0 18px;background:#fff;color:var(--ink);font-weight:700;border-radius:23px}
+dialog :focus-visible{outline-color:var(--pink)}
+
+@media(max-width:900px){.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.press{grid-template-columns:minmax(0,1fr)}
+dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center}dialog>img{max-height:72svh}dialog>div{width:100%;max-width:420px}}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr);padding-inline:0}.hero>div{padding-inline:var(--side);padding-bottom:28px}.hero video{height:auto;aspect-ratio:1}.reel{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:23.5vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div>
+    <nav class="links" aria-label="Page"><a href="#films">Teasers</a><a href="#wall">Posters</a><a href="#press">Halftone</a><a href="https://github.com/omidiz/Posters">Source on GitHub</a></nav>
+    <h1>Tallow Street Hall</h1>
+    <p class="lede">Sixteen posters and ten animated teasers for a hall that doesn’t exist: a cactus swap, a sardine supper, a two-day conference on saying it clearly. Every picture, dot and sound is made by code.</p>
+  </div>
+  <video id="lead" src="assets/teasers/sunny.mp4" poster="assets/teasers/sunny.webp" muted loop playsinline preload="metadata" aria-label="The Sunny teaser, playing without sound: a sunrise turns into a fried egg"></video>
+</header>
+
+<section class="films" id="films">
+  <h2>Ten of them move</h2>
+  <p class="lede">Ten seconds each, made for phone screens. They have sound, so turn it on.</p>
+  <div class="reel" id="reel"></div>
+</section>
+
+<section class="wall-head" id="wall">
+  <h2>All sixteen</h2>
+  <p class="lede">All A3. Pick one to see it large, print it, or get the social versions.</p>
+</section>
+<div class="wall" id="grid"></div>
+
+<section class="press" id="press">
+  <div>
+    <h2>It’s all dots</h2>
+    <p class="lede">Each picture starts as a shaded shape. A turned grid then swaps every shade for dots: small where it’s light, large enough to merge where it’s dark. The colour underneath sits a little out of line, the way cheap print does.</p>
+    <label for="cell">Dot spacing <output id="cellOut"></output><input id="cell" type="range" min="6" max="46" value="18"></label>
+    <label for="turn">Screen angle <output id="turnOut"></output><input id="turn" type="range" min="0" max="90" value="22"></label>
+    <label for="slip">Out of line by <output id="slipOut"></output><input id="slip" type="range" min="0" max="40" value="9"></label>
+  </div>
+  <canvas id="dots" role="img" aria-label="A shaded tomato-like ball printed in two inks, redrawn as you move the sliders"></canvas>
+</section>
+
+<footer>
+  <div>
+    <h2>That’s the lot</h2>
+    <p>A project by Hossein Omidi. The hall, dates and prices are invented. The type is Modak and Asap Condensed, both under the SIL Open Font License.</p>
+  </div>
+  <nav class="links" aria-label="More"><a href="https://github.com/omidiz/Posters">Source on GitHub</a><a href="https://github.com/omidiz">More projects</a><a href="#top">Back to top</a></nav>
+</footer>
+
+<dialog id="big" aria-labelledby="bigName"><img id="bigImg" alt=""><div><h3 id="bigName"></h3><p id="bigText"></p><div id="bigLinks"></div><nav><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></nav></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const films=[
+['spiky','Spiky','A balloon drifts far too close to a cactus.'],
+['macbeth','Macbeth','Something wicked this way comes, and it drips.'],
+['ha-ha','Ha ha','A banana walks into a hall…'],
+['low-notes','Low notes','Low, lower, even lower, lowest. Then the bow comes in.'],
+['sunny','Sunny','A sunrise that turns out to be breakfast.'],
+['look','Look','“Don’t”, it says. You will.'],
+['loud','Loud','It opens very quietly. That doesn’t last.'],
+['knotty','Knotty','It’s easy. Under, over, under, done!'],
+['plain-talk','Plain talk','A wall of jargon meets a microphone and loses.'],
+['book-fair','Book fair','One more book on the pile can’t hurt.']];
+$('reel').innerHTML=films.map(([f,n,t])=>`<article><div class="film"><img src="assets/teasers/${f}.webp" alt="" loading="lazy" width="540" height="960"><button data-f="${f}" aria-label="Play the ${n} teaser, with sound"></button><i></i></div><h3>${n}</h3><p>${t}</p></article>`).join('');
+let now=null;
+const stop=()=>{if(now){now.remove();now=null}};
+$('reel').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  stop(); $('lead').pause();
+  const v=document.createElement('video');
+  Object.assign(v,{src:`assets/teasers/${b.dataset.f}.mp4`,controls:true,playsInline:true,poster:`assets/teasers/${b.dataset.f}.webp`});
+  v.onended=()=>{if(now===v)stop()};
+  b.parentNode.append(v); now=v; v.focus(); v.play().catch(()=>{});
+});
+
+const posters=[
+['01-wax','Wax','Record fair. Forty crates, two listening decks and a warning to bring a bag.'],
+['02-sardine-supper','Sardine supper','Grilled over charcoal in the yard, with bread, lemon and one long table.'],
+['03-late-show','Late show','Two films outdoors, under a full moon.'],
+['04-ripe','Ripe','Tomato day. Bring one you grew, taste forty you didn’t.'],
+['05-sunny','Sunny','A big breakfast, from 8 until noon.'],
+['06-spiky','Spiky','Cactus swap. Bring a cutting, leave with another.'],
+['07-your-move','Your move','Chess night, with one pawn that stands out.'],
+['08-dance-till-ten','Dance till ten','An early disco for all ages.'],
+['09-loud-gig','Loud','Three bands and free earplugs.','loud'],
+['10-low-notes-concert','Low notes','Four cellos, one evening.','low-notes'],
+['11-macbeth-theatre','Macbeth','Ninety minutes. No interval, no mercy.','macbeth'],
+['12-ha-ha-comedy','Ha ha','Six stand-ups, ten minutes each, one gong.','ha-ha'],
+['13-plain-talk-conference','Plain talk','A two-day conference on saying it clearly.','plain-talk'],
+['14-knotty-conference','Knotty','Mathematicians, weavers and engineers compare notes.','knotty'],
+['15-look-exhibition','Look','Forty photographs of one street.','look'],
+['16-book-fair','Book fair','New, second-hand and handmade.','book-fair']];
+$('grid').innerHTML=posters.map(([f,n],i)=>`<button data-i="${i}" aria-label="Open the ${n} poster"><img src="assets/posters/${f}.webp" alt="" loading="lazy" width="1000" height="1413"></button>`).join('');
+let at=0;
+const show=i=>{
+  at=(i+posters.length)%posters.length; const [f,n,t,s]=posters[at];
+  $('bigImg').src=`assets/posters/${f}.webp`; $('bigImg').alt=`${n} poster`; $('bigName').textContent=n; $('bigText').textContent=t;
+  $('bigLinks').innerHTML=`<a href="posters/${f}.pdf">A3 PDF for printing</a><a href="posters/${f}.png">Full-size PNG</a>`+(s?`<a href="social/${s}-post.png">Social post</a><a href="social/${s}-story.png">Story</a>`:'');
+  $('big').scrollTop=0; if(!$('big').open)$('big').showModal();
+};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button'); if(b)show(+b.dataset.i)});
+$('prev').onclick=()=>show(at-1); $('next').onclick=()=>show(at+1); $('shut').onclick=()=>$('big').close();
+$('big').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1); if(e.key==='ArrowRight')show(at+1)});
+
+const cv=$('dots'),g=cv.getContext('2d');
+const draw=()=>{
+  const cell=+$('cell').value,deg=+$('turn').value,slip=+$('slip').value,S=cv.width=cv.height=Math.min(1400,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1)));
+  $('cellOut').textContent=cell; $('turnOut').textContent=deg+'°'; $('slipOut').textContent=slip;
+  const k=S/700,a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),R=265,X=350,Y=350;
+  g.scale(k,k); g.fillStyle='#9fe3c4'; g.fillRect(0,0,700,700);
+  g.fillStyle='#ff9ccb'; g.beginPath(); g.arc(X+slip,Y+slip*.8,R,0,7); g.fill();
+  g.save(); g.beginPath(); g.arc(X,Y,R,0,7); g.clip(); g.fillStyle='#2337c8'; g.beginPath();
+  const n=Math.ceil(R/cell)+2;
+  for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){
+    const x=(i*c-j*s)*cell,y=(i*s+j*c)*cell,d=Math.hypot(x,y)/R; if(d>1.12)continue;
+    const z=Math.sqrt(Math.max(0,1-d*d)),l=Math.max(0,-.5*x/R-.6*y/R+.62*z),shade=Math.min(1,Math.max(0,1.02-l*1.12)),r=cell*.74*Math.sqrt(shade);
+    if(r>.4){g.moveTo(X+x+r,Y+y); g.arc(X+x,Y+y,r,0,7)}
+  }
+  g.fill(); g.restore();
+};
+for(const id of ['cell','turn','slip'])$(id).addEventListener('input',draw);
+const ro=new ResizeObserver(draw); ro.observe(cv);
+
+const lead=$('lead');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(([e])=>{e.isIntersecting&&!now?lead.play().catch(()=>{}):lead.pause()}); io.observe(lead);
+}else lead.controls=true;
+}
+</script>
+</body>
+</html>
