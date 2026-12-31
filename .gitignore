@@ -1,0 +1,7 @@
+__pycache__/
+node_modules/
+source/*.png
+source/*.npz
+source/*.wav
+source/*.mp4
+source/pages/
