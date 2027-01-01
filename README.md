@@ -2,16 +2,22 @@
 
 Two series of posters, all drawn by code.
 
-- **Happening anyway:** six live posters for events nobody organises: low tide, starlings, thunder, frost, long shadows and lichen. They draw themselves in the browser, move, and react to the pointer.
+- **Happening anyway:** twelve live posters for events nobody organises, from a windy washing day to the eclipse of August 2027. They draw themselves in the browser, move, and react to the pointer.
 - **Tallow Street Hall:** sixteen halftone posters and ten animated teasers for the events of a hall that doesn't exist.
 
 **[See them in the gallery](https://omidiz.github.io/Posters/)**
 
-<p><a href="https://omidiz.github.io/Posters/#low-tide"><img src="assets/live/low-tide.webp" width="16%" alt="low tide poster"></a>
+<p><a href="https://omidiz.github.io/Posters/#wind"><img src="assets/live/wind.webp" width="16%" alt="wind poster"></a>
 <a href="https://omidiz.github.io/Posters/#starlings"><img src="assets/live/starlings.webp" width="16%" alt="starlings poster"></a>
+<a href="https://omidiz.github.io/Posters/#ants"><img src="assets/live/ants.webp" width="16%" alt="ants poster"></a>
 <a href="https://omidiz.github.io/Posters/#thunder"><img src="assets/live/thunder.webp" width="16%" alt="thunder poster"></a>
+<a href="https://omidiz.github.io/Posters/#waggle-dance"><img src="assets/live/waggle-dance.webp" width="16%" alt="waggle dance poster"></a>
+<a href="https://omidiz.github.io/Posters/#long-shadows"><img src="assets/live/long-shadows.webp" width="16%" alt="long shadows poster"></a></p>
+<p><a href="https://omidiz.github.io/Posters/#fireflies"><img src="assets/live/fireflies.webp" width="16%" alt="fireflies poster"></a>
+<a href="https://omidiz.github.io/Posters/#yawn"><img src="assets/live/yawn.webp" width="16%" alt="yawn poster"></a>
+<a href="https://omidiz.github.io/Posters/#low-tide"><img src="assets/live/low-tide.webp" width="16%" alt="low tide poster"></a>
 <a href="https://omidiz.github.io/Posters/#frost"><img src="assets/live/frost.webp" width="16%" alt="frost poster"></a>
-<a href="https://omidiz.github.io/Posters/#long-shadows"><img src="assets/live/long-shadows.webp" width="16%" alt="long shadows poster"></a>
+<a href="https://omidiz.github.io/Posters/#eclipse"><img src="assets/live/eclipse.webp" width="16%" alt="eclipse poster"></a>
 <a href="https://omidiz.github.io/Posters/#lichen"><img src="assets/live/lichen.webp" width="16%" alt="lichen poster"></a></p>
 <p><a href="posters/01-wax.png"><img src="assets/posters/01-wax.webp" width="12%" alt="wax poster"></a>
 <a href="posters/02-sardine-supper.png"><img src="assets/posters/02-sardine-supper.webp" width="12%" alt="sardine supper poster"></a>
@@ -34,8 +40,8 @@ Two series of posters, all drawn by code.
 
 | Folder | Contents |
 |---|---|
-| [`live/`](live) | The six live posters, in one JavaScript file, with their fonts |
-| [`posters/`](posters) | The 16 hall posters, and the six live ones in `happening-anyway/`: A3, as PNG (3369 × 4761) and as PDF for printing |
+| [`live/`](live) | The twelve live posters, one JavaScript file each, with their fonts |
+| [`posters/`](posters) | The 16 hall posters, and the twelve live ones in `happening-anyway/`: A3, as PNG (3369 × 4761) and as PDF for printing |
 | [`social/`](social) | Eight of the posters as a post (1080 × 1350) and a story (1080 × 1920) |
 | [`teasers/`](teasers) | Ten 10-second vertical videos with sound (1080 × 1920, 30 fps), each with a cover image |
 | [`source/`](source) | The code that draws all of the above |
@@ -43,16 +49,29 @@ Two series of posters, all drawn by code.
 
 ## How the live posters work
 
-Each one in [`live/live.js`](live/live.js) is a function of time, a random seed and the pointer, drawn on a canvas. The page and the print files use the same code.
+Each one is a file in [`live/posters/`](live/posters) and a function of time, a random seed and the pointer, drawn on a canvas. The page and the print files use the same code. They share a small kit ([`live/kit.js`](live/kit.js)) for lettering, noise and contours, and [`live/live.js`](live/live.js) lists them and sets them going.
 
 | Poster | Method | Typeface |
 |---|---|---|
-| Low tide | Sand ripples that thicken inside the letters, like an engraving | Bodoni Moda |
+| Wind | Four sheets of cloth, simulated as points tied to their neighbours. Letters and shadows are drawn through the folds | Stardos Stencil |
 | Starlings | 5,200 birds spread over one sheet that keeps folding | Instrument Serif |
+| Ants | About a thousand ants walking lanes traced inside the letters, one within the other | Ranchers |
 | Thunder | A randomly forking bolt that splits the word along its path | Big Shoulders Display |
-| Frost | Branching ice feathers, wiped away to show the room behind | Covered By Your Grace |
+| Waggle dance | A bee whose run points at the flower you plant, with the top of the comb standing for the sun | Shrikhand |
 | Long shadows | Letters and walkers seen from above, with shadows cast from the sun's position | Syne |
+| Fireflies | 1,200 lights that adjust to their neighbours until they flash together (Kuramoto's model) | Berkshire Swash |
+| Yawn | 39 people assembled from a kit of parts, each catching the yawn from whoever sits nearby | Oi |
+| Low tide | Sand ripples that thicken inside the letters, like an engraving | Bodoni Moda |
+| Frost | Branching ice feathers, wiped away to show the room behind | Covered By Your Grace |
+| Eclipse | A corona of 4,200 fine lines behind a rough-edged moon | Limelight |
 | Lichen | A reaction and diffusion simulation on the graphics card, growing around the letters | Ultra |
+
+The events are real, so here is where the facts on four of them come from:
+
+- **Eclipse:** [Solar eclipse of August 2, 2027](https://en.wikipedia.org/wiki/Solar_eclipse_of_August_2,_2027)
+- **Waggle dance:** [the angle](https://content.ces.ncsu.edu/honey-bee-dance-language) (NC State Extension) and [the rule of thumb for distance](https://www.sussex.ac.uk/lasi/documents/pamphlet-dancelanguage-a4-1page-2011.pdf) (University of Sussex)
+- **Fireflies:** [how crowds of them fall into step](https://pmc.ncbi.nlm.nih.gov/articles/PMC8262802)
+- **Yawn:** [how many people catch one](https://pmc.ncbi.nlm.nih.gov/articles/PMC9332820/)
 
 ## How the hall posters work
 
@@ -90,4 +109,4 @@ The `make.sh` commands rebuild the hall posters and social images, the live post
 
 ## Good to know
 
-The hall, dates, prices and events are invented. The hall series uses Modak and Asap Condensed. The live series uses the typefaces in the table above, with Hanken Grotesk for the small print. All are under the SIL Open Font License except Ultra, which is under the Apache License; the licences are in [`source/fonts/`](source/fonts) and [`live/fonts/`](live/fonts).
+The hall, its dates, prices and events are invented. The hall series uses Modak and Asap Condensed. The live series uses the typefaces in the table above, with Hanken Grotesk for the small print. All are under the SIL Open Font License except Ultra, which is under the Apache License; the licences are in [`source/fonts/`](source/fonts) and [`live/fonts/`](live/fonts).

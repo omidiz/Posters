@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Posters by Hossein Omidi</title>
-<meta name="description" content="Twenty-two posters drawn by code: six live ones for events nobody organised, and sixteen for a hall that doesn't exist.">
+<meta name="description" content="Twenty-eight posters drawn by code: twelve live ones for events nobody organised, and sixteen for a hall that doesn't exist.">
 <meta property="og:title" content="Posters by Hossein Omidi">
-<meta property="og:description" content="Twenty-two posters drawn by code. Six of them are live.">
+<meta property="og:description" content="Twenty-eight posters drawn by code. Twelve of them are live.">
 <meta property="og:image" content="https://omidiz.github.io/Posters/assets/share.jpg">
 <meta property="og:url" content="https://omidiz.github.io/Posters/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 @font-face{font-family:Modak;src:url(assets/fonts/modak.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Asap;font-weight:500;src:url(assets/fonts/asap-condensed-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Asap;font-weight:700;src:url(assets/fonts/asap-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#17130f;--yellow:#ffd23f;--pink:#ff9ccb;--blue:#2337c8;--mint:#9fe3c4;--green:#0b6b42;--red:#e8331a;--side:max(5vw,16px);--hero:#f0bd86;--hero-ink:#8a3b1c}
+:root{color-scheme:light;--ink:#17130f;--yellow:#ffd23f;--pink:#ff9ccb;--blue:#2337c8;--mint:#9fe3c4;--green:#0b6b42;--red:#e8331a;--side:max(5vw,16px);--hero:#55b9f3;--hero-ink:#14265a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--hero);color:var(--ink);font:500 20px/1.4 Asap,"Arial Narrow",sans-serif;overflow-x:clip}
@@ -48,11 +48,11 @@ section,footer{padding:clamp(48px,7vw,112px) var(--side)}
 .new{background:#fff}
 .new h2{font-family:"Live Syne",Modak,sans-serif;font-size:clamp(30px,6.6vw,108px);line-height:1;letter-spacing:-.02em}
 .new .lede{margin-top:22px}
-.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(16px,2.4vw,38px);margin-top:clamp(32px,4vw,60px)}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(16px,2.4vw,38px);margin-top:clamp(32px,4vw,60px)}
 .sheet{position:relative;aspect-ratio:1123/1587;box-shadow:0 1px 3px #0003,0 18px 40px -18px #0006}
 .sheet>*{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.six h3{font-size:42px;font-weight:400;line-height:1.1;margin:20px 0 2px}
-.six .pill{margin-top:14px}
+.posters h3{font-size:42px;font-weight:400;line-height:1.1;margin:20px 0 2px}
+.posters .pill{margin-top:14px}
 .sorts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .sorts button{min-height:46px;padding:0 20px;border-radius:23px;border:2px solid #fff;font-weight:700}
 .sorts [aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
@@ -114,9 +114,9 @@ dialog :focus-visible{outline-color:var(--pink)}
 
 @media(max-width:900px){.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.press{grid-template-columns:minmax(0,1fr)}
 dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center}dialog img{height:auto;max-height:72svh}dialog video{height:min(74svh,160vw)}dialog>div{width:100%;max-width:420px}}
-@media(max-width:900px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px),(max-aspect-ratio:1/1){.hero{height:auto;max-height:none;grid-template-columns:minmax(0,1fr);padding-inline:0}.hero>div:first-child{padding-inline:var(--side);padding-bottom:20px}#lead{width:100%;height:auto;max-width:none}}
-@media(max-width:700px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}.six{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}.posters{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -126,17 +126,17 @@ dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-ite
     <nav class="links" aria-label="Page"><a href="#new">New</a><a href="#films">Teasers</a><a href="#wall">The hall</a><a href="https://github.com/omidiz/Posters">Source on GitHub</a></nav>
     <h1 id="title"><span>Posters</span></h1>
     <div>
-      <p class="lede">Two series by Hossein Omidi. Six for events nobody organised, sixteen for a hall that doesn’t exist. Code draws every one, and the one on this screen is being drawn now. <b id="hint"></b></p>
+      <p class="lede">Two series by Hossein Omidi. Twelve for events nobody organised, sixteen for a hall that doesn’t exist. Code draws every one, and the one on this screen is being drawn now. <b id="hint"></b></p>
       <div class="pick" id="pick" role="group" aria-label="Choose the poster shown here"></div>
     </div>
   </div>
-  <div id="lead"><img src="assets/live/low-tide.webp" alt="" width="1123" height="1587"></div>
+  <div id="lead"><img src="assets/live/wind.webp" alt="" width="1123" height="1587"></div>
 </header>
 
 <section class="new" id="new">
   <h2>Happening anyway</h2>
-  <p class="lede">Low tide, starlings, thunder, frost. Good events with no organiser and no tickets, so nobody made them a poster. These six draw themselves while you watch, and they notice you.</p>
-  <div class="six" id="six"></div>
+  <p class="lede">Wind, ants, fireflies, a yawn that goes round a meeting. Good events with no organiser and no tickets, so nobody made them a poster. These twelve draw themselves while you watch, and they notice you.</p>
+  <div class="posters" id="posters"></div>
 </section>
 
 <section class="films" id="films">
@@ -166,7 +166,7 @@ dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-ite
 <footer>
   <div>
     <h2>That’s the lot</h2>
-    <p>A project by Hossein Omidi. The hall, its dates and prices are invented; the tide is real. The typefaces are free and open, and their licences are with the source.</p>
+    <p>A project by Hossein Omidi. The hall, its dates and prices are invented; the eclipse is real. The typefaces are free and open, and their licences are with the source.</p>
   </div>
   <nav class="links" aria-label="More"><a href="https://github.com/omidiz/Posters">Source on GitHub</a><a href="https://github.com/omidiz">More projects</a><a href="#top">Back to top</a></nav>
 </footer>
@@ -176,6 +176,6 @@ dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-ite
 <dialog id="film" aria-labelledby="filmName"><div><h3 id="filmName"></h3><p id="filmText"></p><a id="filmFile" download>Download the video, 1080 × 1920</a><nav><button id="filmShut">Close</button></nav></div></dialog>
 
 <script type="module" src="site.js"></script>
-<noscript><style>.films,.six,.wall-head,.press{display:none}</style></noscript>
+<noscript><style>.films,.posters,.wall-head,.press{display:none}</style></noscript>
 </body>
 </html>
