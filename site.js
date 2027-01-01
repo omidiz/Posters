@@ -1,5 +1,6 @@
 import { shorts, films, hall } from './data.js';
 import { posters, mount, loadFont, W, H } from './live/live.js';
+if (location.hostname.endsWith('.github.io')) location.replace('https://omidi-posters.pages.dev/' + location.hash); // the site moved to where its server is
 const $ = id => document.getElementById(id),
   calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
   touch = matchMedia('(pointer: coarse)').matches;
