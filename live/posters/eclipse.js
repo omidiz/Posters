@@ -15,6 +15,7 @@ import {
   clamp,
   mix,
   ease,
+  random,
   noiseFrom,
   sheet,
   oval,
@@ -114,7 +115,7 @@ function corona(g, rnd, n, first) {
   g.fill();
 }
 
-export default function eclipse({ rnd, d, S, still, first }) {
+export default function eclipse({ rnd, d, S, still, first, bleed = 0, stage = {} }) {
   const n = noiseFrom(rnd),
     light = sheet(W * S, H * S),
     l = light.getContext('2d');
@@ -122,7 +123,12 @@ export default function eclipse({ rnd, d, S, still, first }) {
   corona(l, rnd, n, first);
   const limb = Array.from({ length: 720 }, (_, i) => {
     const a = (i / 720) * TAU;
-    return [a, MOON + 1.5 * n(cos(a) * 16 + 40, sin(a) * 16 + 40) + 1.3 * n(cos(a) * 44 + 90, sin(a) * 44 + 90)];
+    return [
+      a,
+      MOON +
+        (stage.rough ?? 1) *
+          (1.5 * n(cos(a) * 16 + 40, sin(a) * 16 + 40) + 1.3 * n(cos(a) * 44 + 90, sin(a) * 44 + 90)),
+    ];
   });
   const stars = Array.from({ length: 90 }, () => [
     rnd() * W,
@@ -131,14 +137,17 @@ export default function eclipse({ rnd, d, S, still, first }) {
     rnd() * TAU,
   ]).filter(([x, y]) => hypot(x - X, y - Y) > R * 1.35);
   const size = fit(l, 'Eclipse', 'Limelight', 1023);
+  if (bleed)
+    for (let i = 0, r = random(4); i < 24; i++)
+      stars.push([r() * W, 110 - r() * bleed, 0.8 + r() ** 3 * 2.4, r() * TAU]);
   let mx = null,
     my = 0,
     last = 0,
     held = -9;
 
-  return (g, t, p) => {
+  const draw = (g, t, p) => {
     const v = (((t + 6.5) % 26) / 26) * 2 - 1,
-      s = still ? 8.5 : 2.5 * R * v * abs(v) ** 1.5,
+      s = still ? 8.5 : (stage.passes?.(t) ?? 2.5 * R * v * abs(v) ** 1.5), // how far the moon is from the middle
       auto = [X + DX * s, Y + DY * s],
       dt = clamp(t - last, 0, 0.1);
     last = t;
@@ -152,7 +161,7 @@ export default function eclipse({ rnd, d, S, still, first }) {
       total = 1 - ease((gap - 7) / 15),
       dusk = 1 - clamp((gap - 5) / (R * 0.9));
     g.fillStyle = shade('#1a1211', '#06050a', dusk);
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, -bleed, W, H + 2 * bleed);
 
     if (total > 0) {
       // night, with sunset all the way round the horizon
@@ -211,7 +220,11 @@ export default function eclipse({ rnd, d, S, still, first }) {
       g.globalCompositeOperation = 'source-over';
     }
     g.fillStyle = shade(GOLD, '#fff3dc', total);
+    g.globalAlpha = d.title ?? 1;
     put(g, 'Eclipse', 'Limelight', size, 50, 1372);
     small(g, d, shade(GOLD, '#fff3dc', total));
+    draw.now = { total, gap, ring };
   };
+  draw.tell = () => draw.now; // for the sound of a film
+  return draw;
 }

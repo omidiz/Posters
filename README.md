@@ -2,7 +2,7 @@
 
 Two series of posters, all drawn by code.
 
-- **Happening anyway:** twelve live posters for events nobody organises, from a windy washing day to the eclipse of August 2027. They draw themselves in the browser, move, and react to the pointer.
+- **Happening anyway:** twelve live posters for events nobody organises, from a windy washing day to the eclipse of August 2027. They draw themselves in the browser, move, and react to the pointer. Each one also has a ten-second film with sound.
 - **Tallow Street Hall:** sixteen halftone posters and ten animated teasers for the events of a hall that doesn't exist.
 
 **[See them in the gallery](https://omidiz.github.io/Posters/)**
@@ -43,7 +43,7 @@ Two series of posters, all drawn by code.
 | [`live/`](live) | The twelve live posters, one JavaScript file each, with their fonts |
 | [`posters/`](posters) | The 16 hall posters, and the twelve live ones in `happening-anyway/`: A3, as PNG (3369 × 4761) and as PDF for printing |
 | [`social/`](social) | Eight of the posters as a post (1080 × 1350) and a story (1080 × 1920) |
-| [`teasers/`](teasers) | Ten 10-second vertical videos with sound (1080 × 1920, 30 fps), each with a cover image |
+| [`teasers/`](teasers) | 22 ten-second vertical videos with sound (1080 × 1920, 30 fps), each with a cover image: ten for the hall, and one for every live poster in `happening-anyway/` |
 | [`source/`](source) | The code that draws all of the above |
 | `index.html`, `site.js`, `data.js`, `assets/` | The gallery page and its smaller copies of the files |
 
@@ -65,6 +65,10 @@ Each one is a file in [`live/posters/`](live/posters) and a function of time, a 
 | Frost | Branching ice feathers, wiped away to show the room behind | Covered By Your Grace |
 | Eclipse | A corona of 4,200 fine lines behind a rough-edged moon | Limelight |
 | Lichen | A reaction and diffusion simulation on the graphics card, growing around the letters | Ultra |
+
+### The films
+
+A film is the same poster in a taller frame. [`live/films.js`](live/films.js) gives each one a camera that moves and a few things to act out: a gust, a falcon's route, a finger writing on the glass. [`source/film.cjs`](source/film.cjs) draws the 300 frames and notes what happened in each, such as who yawned or how many fireflies lit up. [`source/film_sound.py`](source/film_sound.py) then synthesises the sound from those notes, so what you hear is what you see. There are no samples or recordings. The ants march to *When Johnny Comes Marching Home* (1863).
 
 The events are real, so here is where the facts on four of them come from:
 
@@ -104,8 +108,12 @@ cd source && npm install playwright && npx playwright install chromium
 ./make.sh teaser sunny
 ```
 
-The `make.sh` commands rebuild the hall posters and social images, the live posters’ print files, and one teaser. The other teasers are
-`spiky`, `macbeth`, `ha-ha`, `low-notes`, `look`, `loud`, `knotty`, `plain-talk`, `book-fair`.
+```bash
+./make.sh film wind
+```
+
+The `make.sh` commands rebuild the hall posters and social images, the live posters’ print files, one teaser of the hall and the film of one live poster. The other teasers are
+`spiky`, `macbeth`, `ha-ha`, `low-notes`, `look`, `loud`, `knotty`, `plain-talk`, `book-fair`. Films go by the name of the poster, such as `waggle-dance`.
 
 ## Good to know
 

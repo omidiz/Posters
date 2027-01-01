@@ -1,4 +1,19 @@
 // Everything the page shows. Add a poster here and it appears on the wall.
+// Films: file, name, text. First the ones of the live posters, then the teasers for the hall.
+export const shorts = [
+  ['wind', 'Wind', 'Washing day goes well for about a second and a half.'],
+  ['starlings', 'Starlings', 'Thousands of them, and one falcon. Nobody gets caught.'],
+  ['ants', 'Ants', 'Someone drops an ice cream. One ant goes to fetch the others.'],
+  ['thunder', 'Thunder', 'Count with it: one, two, three…'],
+  ['waggle-dance', 'Waggle dance', 'Directions to a flower. Then the flower moves.'],
+  ['long-shadows', 'Long shadows', 'The shortest day of the year, up to noon, seen from straight above.'],
+  ['fireflies', 'Fireflies', 'They start out of step. Listen for the moment they agree.'],
+  ['yawn', 'Yawn', 'It starts at the back. The boss holds out as long as he can.'],
+  ['low-tide', 'Low tide', 'The sea lets go of two words, and an oystercatcher signs them.'],
+  ['frost', 'Frost', 'One finger writes, one hand wipes, and someone is home.'],
+  ['eclipse', 'Eclipse', 'The birds stop first.'],
+  ['lichen', 'Lichen', 'Thirty years in seven seconds. Watch out for the snails.'],
+].map(([f, ...words]) => ['happening-anyway/' + f, ...words]);
 export const films = [
   ['spiky', 'Spiky', 'A balloon drifts far too close to a cactus.'],
   ['macbeth', 'Macbeth', 'Something wicked this way comes, and it drips.'],

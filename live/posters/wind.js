@@ -13,6 +13,7 @@ import {
   clamp,
   mix,
   noiseFrom,
+  random,
   oval,
   font,
   small,
@@ -293,7 +294,13 @@ function sheetOf({ x, w, h }, line, air) {
     }
     return loops.length;
   };
+  const stir = () => {
+    let v = 0;
+    for (let i = 0; i < n * 3; i++) v += Math.abs(at[i] - was[i]);
+    return v / n / DT; // how fast the cloth is moving
+  };
   return {
+    stir,
     step,
     see,
     place,
@@ -324,26 +331,35 @@ function printed(letter, { NX, NY, w, h }) {
     .map(({ X, Y, n }) => Array.from({ length: n }, (_, i) => [(X[i] / w) * (NX - 1), (Y[i] / h) * (NY - 1)]));
 }
 
-function hat(g, x, y, a) {
+const HATS = [
+  // brim, crown, band, and the outline of the crown
+  { brim: YELLOW, under: '#e0a92a', crown: YELLOW, band: RED, w: 104, top: [-54, -62, -78, 54], bow: true }, // straw boater
+  { brim: '#2b2f4a', under: '#1a1d33', crown: '#2b2f4a', band: '#0f1122', w: 88, top: [-50, -44, -104, 50] }, // bowler
+  { brim: '#e84a8a', under: '#b92f68', crown: '#f56aa2', band: CREAM, w: 150, top: [-46, -38, -82, 46] }, // sun hat
+  { brim: '#3a2a22', under: '#241812', crown: '#3a2a22', band: RED, w: 92, top: [-60, -108, -116, 60] }, // top hat
+];
+function hat(g, kind, x, y, a) {
+  const { brim, under, crown, band, w, top, bow } = HATS[kind];
   g.save();
   g.translate(x, y);
   g.rotate(a);
-  g.fillStyle = '#e0a92a';
+  g.fillStyle = under;
   g.beginPath();
-  oval(g, 0, 8, 104, 25);
+  oval(g, 0, 8, w, 25);
   g.fill();
-  g.fillStyle = YELLOW;
+  g.fillStyle = brim;
   g.beginPath();
-  oval(g, 0, 0, 104, 25);
+  oval(g, 0, 0, w, 25);
   g.fill();
+  g.fillStyle = crown;
   g.beginPath();
   g.moveTo(-58, 0);
-  g.lineTo(-54, -62);
-  g.quadraticCurveTo(0, -78, 54, -62);
+  g.lineTo(top[0], top[1]);
+  g.quadraticCurveTo(0, top[2], top[3], top[1]);
   g.lineTo(58, 0);
   g.quadraticCurveTo(0, 17, -58, 0);
   g.fill();
-  g.fillStyle = RED;
+  g.fillStyle = band;
   g.beginPath();
   g.moveTo(-58, 0);
   g.lineTo(-56, -27);
@@ -351,17 +367,31 @@ function hat(g, x, y, a) {
   g.lineTo(58, 0);
   g.quadraticCurveTo(0, 17, -58, 0);
   g.fill();
-  g.beginPath();
-  g.moveTo(50, -8);
-  g.quadraticCurveTo(96, -30, 138, 4);
-  g.lineTo(118, 6);
-  g.lineTo(126, 24);
-  g.quadraticCurveTo(88, 2, 50, 4);
-  g.fill();
+  if (bow) {
+    g.beginPath();
+    g.moveTo(50, -8);
+    g.quadraticCurveTo(96, -30, 138, 4);
+    g.lineTo(118, 6);
+    g.lineTo(126, 24);
+    g.quadraticCurveTo(88, 2, 50, 4);
+    g.fill();
+  }
   g.restore();
 }
+const passing = t => {
+  const u = (t * 190 + 1880) / 1900; // a different hat each time
+  return [
+    [
+      (Math.floor(u) + 3) % 4,
+      (u % 1) * 1900 - 260,
+      1392 + 34 * sin(t * 1.7) - 16 * sin(t * 4.1),
+      t * 1.9 + 0.6 * sin(t * 2.3),
+    ],
+  ];
+};
 
-export default function wind({ rnd, d, first }) {
+export default function wind({ rnd, d, first, bleed = 0, stage = {} }) {
+  const { gale = () => 1, hats = passing, lead = 0 } = stage;
   const order = first
       ? [0, 1, 2, 3]
       : [0, 1, 2, 3]
@@ -375,11 +405,13 @@ export default function wind({ rnd, d, first }) {
   const breath = { x: 0, y: 0, vx: 0, vy: 0, on: 0 };
   const air = (out, x, y, t) => {
     // gusts travel from left to right
+    const force = gale(t);
     t += start;
     const gust = 0.75 + 0.45 * n(x * 0.0011 - t * 0.62, 40 + y * 0.0006);
     out[0] = 130 * gust + 260 * n(x * 0.0016 - t * 0.7, y * 0.002 + 50);
     out[1] = 120 * n(x * 0.003 - t * 0.9, y * 0.003 + 70) - 40;
     out[2] = (40 + 700 * n(x * 0.0027 - t * 0.85, y * 0.0019 + 11)) * gust;
+    if (force !== 1) for (let i = 0; i < 3; i++) out[i] *= force;
     if (breath.on > 0.01) {
       const k = breath.on * Math.exp(-(((x - breath.x) ** 2 + (y - breath.y) ** 2) / 52000));
       out[0] += breath.vx * k;
@@ -398,9 +430,20 @@ export default function wind({ rnd, d, first }) {
     v: 26 + rnd() * 46,
     bars: Array.from({ length: (3 + rnd() * 3) | 0 }, (_, k) => [(rnd() - 0.5) * 190, k * 27, 150 + rnd() * 250]),
   }));
+  if (bleed) {
+    const r = random(5); // more sky
+    for (const y of [-210, -90, 1560, 1690])
+      clouds.push({
+        x: r() * 1700,
+        y,
+        v: 26 + r() * 46,
+        bars: [0, 1, 2].map(k => [(r() - 0.5) * 190, k * 27, 150 + r() * 250]),
+      });
+  }
+  for (let q = -lead; q < 0; q += DT) for (const s of sheets) s.c.step(q); // let them settle first
   let now = 0;
 
-  return (g, t, p) => {
+  const draw = (g, t, p) => {
     if (t - now > (p.still ? 60 : 0.25)) now = t - 0.02;
     breath.on = mix(breath.on, p.on ? 1 : 0, 0.25);
     if (p.on) {
@@ -412,7 +455,7 @@ export default function wind({ rnd, d, first }) {
     for (; now < t; now += DT) for (const s of sheets) s.c.step(now);
 
     g.fillStyle = d.ground;
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, -bleed, W, H + 2 * bleed);
     g.fillStyle = CLOUD;
     g.beginPath();
     for (const c of clouds) {
@@ -485,8 +528,9 @@ export default function wind({ rnd, d, first }) {
           }
         }
     }
-    const u = ((t * 190 + 1880) % 1900) - 260;
-    hat(g, u, 1392 + 34 * sin(t * 1.7) - 16 * sin(t * 4.1), t * 1.9 + 0.6 * sin(t * 2.3));
+    for (const h of hats(t)) hat(g, ...h);
     small(g, d, NAVY);
   };
+  draw.tell = t => ({ gale: gale(t), stir: sheets.map(s => s.c.stir()) }); // for the sound of the film
+  return draw;
 }

@@ -124,7 +124,7 @@ const walker = (g, k, ph, kind) => {
   }
   g.restore();
 };
-export default function shadows({ d, S, g: g0 }) {
+export default function shadows({ d, S, g: g0, bleed = 0, stage = {} }) {
   const a = fit(g0, 'Long', 'Syne', 1023),
     b = fit(g0, 'shadows', 'Syne', 1023),
     type = shadowType({
@@ -149,11 +149,16 @@ export default function shadows({ d, S, g: g0 }) {
     ['', 985, 850, 14, '#ff5426'],
     ['hat', 335, 1130, -17, '#1f8f6b'],
   ];
+  // which way the shadows fall, and how long the one of a tall letter is
+  const pointed = (t, p) =>
+      p.on
+        ? [atan2(H * 0.42 - p.y, W / 2 - p.x), clamp(hypot(H * 0.42 - p.y, W / 2 - p.x) * 0.8, 60, 700)]
+        : [1.0 + 0.3 * sin(t * 0.22), 300],
+    { sun = pointed } = stage;
   return (g, t, p) => {
-    const ang = p.on ? atan2(H * 0.42 - p.y, W / 2 - p.x) : 1.0 + 0.3 * sin(t * 0.22),
-      L = p.on ? clamp(hypot(H * 0.42 - p.y, W / 2 - p.x) * 0.8, 60, 700) : 300;
+    const [ang, L] = sun(t, p);
     g.fillStyle = '#ece6f7';
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, -bleed, W, H + 2 * bleed);
     g.save();
     g.beginPath();
     g.rect(0, 112, W, H);

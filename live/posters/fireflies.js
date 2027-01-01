@@ -166,10 +166,13 @@ function parsley(g, rnd, colour) {
 }
 const abs2 = x => x * x;
 
-export default function fireflies({ rnd, d, S, still, first }) {
+export default function fireflies({ rnd, d, S, still, first, bleed = 0, stage = {} }) {
+  const tall = H + 2 * bleed,
+    c0 = c => (c < APART ? [0, 1] : [1.6 * ease((c - APART) / (TOGETHER - APART)), 0]),
+    { pull = c0, wakes = () => 1, phase = 0, period } = stage; // how hard they pull at each other, and who is up yet
   const N = NIGHTS[first ? 0 : (rnd() * 3) | 0];
-  const night = sheet(W * S, H * S),
-    lit = sheet(W * S, H * S),
+  const night = sheet(W * S, tall * S),
+    lit = sheet(W * S, tall * S),
     n = noiseFrom(rnd),
     seed = (rnd() * 1e9) | 0,
     again = () => {
@@ -178,10 +181,11 @@ export default function fireflies({ rnd, d, S, still, first }) {
     };
   let g = night.getContext('2d');
   g.scale(S, S);
+  g.translate(0, bleed);
   steps(...N.sky, 6).forEach((c, i) => {
     g.fillStyle = c;
     if (!i) {
-      g.fillRect(0, 0, W, H);
+      g.fillRect(0, -bleed, W, tall);
       return;
     }
     g.beginPath();
@@ -197,12 +201,14 @@ export default function fireflies({ rnd, d, S, still, first }) {
   meadow(g, again(), n, steps(...N.dark, 6));
   g = lit.getContext('2d');
   g.scale(S, S);
+  g.translate(0, bleed);
   meadow(g, again(), n, [...steps(N.lit[0], N.lit[1], 4), ...steps(N.lit[1], N.lit[2], 3).slice(1)]);
-  const near = sheet(W * S, (H - 1000) * S),
+  const near = sheet(W * S, (H + bleed - 1000) * S),
     e = near.getContext('2d');
   e.scale(S, S);
   e.translate(0, -1000);
   parsley(e, rnd, N.front);
+  if (bleed) for (const x of [88, 196, 1030, 916, 1092, 318]) e.fillRect(x - 2.5, H - 2, 5, bleed + 2);
   g.globalCompositeOperation = 'destination-out';
   const fade = g.createLinearGradient(0, 1370, 0, 1480);
   fade.addColorStop(0, 'rgba(0,0,0,0)');
@@ -229,6 +235,7 @@ export default function fireflies({ rnd, d, S, still, first }) {
     F = spread(rnd, W, LAND, 13, (x, y) => word.at(x, y) > 0.55).map(([x, y]) => fly(x, y, false)),
     inWord = F.length;
   for (let i = 0; i < 130; i++) F.push(fly(rnd() * W, 1100 + rnd() * 300, true));
+  for (const f of F) f.a += phase;
   const glow = sheet(128, 128),
     q = glow.getContext('2d'),
     f = q.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -293,8 +300,9 @@ export default function fireflies({ rnd, d, S, still, first }) {
     if (now === null) now = to;
     for (let k = 0; now < to && k < 8; k++) {
       now += 1 / 60;
+      if (period) beat = TAU / period(now);
       const c = (now + skip) % CYCLE;
-      tick(1 / 60, c < APART ? 0 : 1.6 * ease((c - APART) / (TOGETHER - APART)), c < APART ? 1 : 0);
+      tick(1 / 60, ...pull(c));
     }
     if (to - now > 0.2) now = to;
   };
@@ -306,7 +314,7 @@ export default function fireflies({ rnd, d, S, still, first }) {
     for (let i = 0; i < 400 && !(mean > 0.02 && mean < 0.2); i++) tick(1 / 60, 1.5, 0);
   }
 
-  return (g, t, p) => {
+  const draw = (g, t, p) => {
     if (!still) {
       for (const f of F) if (f.free) roam(f, t);
       run(t);
@@ -321,11 +329,11 @@ export default function fireflies({ rnd, d, S, still, first }) {
       beat = mix(beat, TAU / 1.75, 0.01);
     }
     let m = 0;
-    for (let i = 0; i < inWord; i++) m += blink(wrap(F[i].a));
+    for (let i = 0; i < inWord; i++) m += blink(wrap(F[i].a)) * wakes(F[i], t);
     m /= inWord;
-    g.drawImage(night, 0, 0, W, H);
+    g.drawImage(night, 0, -bleed, W, tall);
     g.globalAlpha = clamp(m * 1.15);
-    g.drawImage(lit, 0, 0, W, H);
+    g.drawImage(lit, 0, -bleed, W, tall);
     g.globalAlpha = 1;
     g.fillStyle = N.off;
     g.beginPath();
@@ -336,9 +344,9 @@ export default function fireflies({ rnd, d, S, still, first }) {
     wash.addColorStop(0, `rgba(${N.glow[3]},${0.34 * m})`);
     wash.addColorStop(1, `rgba(${N.glow[3]},0)`);
     g.fillStyle = wash;
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, -bleed, W, tall);
     for (const f of F) {
-      const v = blink(wrap(f.a));
+      const v = blink(wrap(f.a)) * wakes(f, t);
       let x = f.x,
         y = f.y;
       if (!f.free) {
@@ -369,10 +377,17 @@ export default function fireflies({ rnd, d, S, still, first }) {
     }
     g.globalAlpha = 1;
     g.globalCompositeOperation = 'source-over';
-    g.drawImage(near, 0, 1000, W, H - 1000);
+    g.drawImage(near, 0, 1000, W, H + bleed - 1000);
     small(g, d, N.ink);
     g.textAlign = 'right';
     g.fillText(`${Math.round(order * 100)}% in step`, W - 50, 1500);
     g.textAlign = 'left';
+    draw.now = { order, mean, light: m };
   };
+  draw.tell = t => {
+    // for the sound of a film: who has just lit up
+    const lit = F.filter(f => wakes(f, t) > 0.5 && wrap(f.a) >= 0 && wrap(f.a) < beat / 30);
+    return { ...draw.now, lit: lit.length, where: lit.slice(0, 5).map(f => [f.x, f.y, f.k]) };
+  };
+  return draw;
 }

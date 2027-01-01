@@ -1,4 +1,4 @@
-import { films, hall } from './data.js';
+import { shorts, films, hall } from './data.js';
 import { posters, mount, loadFont, W, H } from './live/live.js';
 const $ = id => document.getElementById(id),
   calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -52,6 +52,7 @@ const tick = now => {
   if (now - last < 30) return;
   const gap = now - last;
   last = now;
+  if ($('film').open) return; // leave the machine to the video
   const modal = document.querySelector('dialog[open]'),
     mid = innerHeight / 2;
   const seen = [...stage]
@@ -163,18 +164,22 @@ document.querySelectorAll('.sheet').forEach(s => {
   far.observe(s);
 });
 
-/* ---- teasers */
-$('reel').innerHTML = films
-  .map(
-    ([f, n, t]) =>
-      `<article><div class="film"><img src="assets/teasers/${f}.webp" alt="" loading="lazy" width="1080" height="1920"><button data-f="${f}" aria-label="Play the ${n} teaser, with sound"></button><i></i></div><h3>${n}</h3><p>${t}</p></article>`,
-  )
-  .join('');
+/* ---- films, played in a window of their own */
+for (const [id, list] of [
+  ['shorts', shorts],
+  ['reel', films],
+])
+  $(id).innerHTML = list
+    .map(
+      ([f, n, t]) =>
+        `<article><div class="film"><img src="assets/teasers/${f}.webp" alt="" loading="lazy" width="1080" height="1920"><button data-f="${f}" aria-label="Play the ${n} film, with sound"></button><i></i></div><h3>${n}</h3><p>${t}</p></article>`,
+    )
+    .join('');
 let now = null;
-$('reel').addEventListener('click', e => {
-  const b = e.target.closest('button');
+addEventListener('click', e => {
+  const b = e.target.closest('[data-f]');
   if (!b) return;
-  const [f, n, t] = films.find(x => x[0] === b.dataset.f),
+  const [f, n, t] = [...shorts, ...films].find(x => x[0] === b.dataset.f),
     v = document.createElement('video');
   Object.assign(v, { src: `teasers/${f}.mp4`, controls: true, playsInline: true, poster: `assets/teasers/${f}.webp` });
   $('filmName').textContent = n;
@@ -243,7 +248,9 @@ async function show(id, seed = 7) {
   $('bigName').style.fontFamily = p ? `"${p.face}",sans-serif` : '';
   $('bigText').textContent = p ? `${p.lines.join(' ')} ${calm ? '' : p.hint + '.'}` : h[2];
   $('bigFull').href = base + '.png';
+  const film = p ? 'happening-anyway/' + id : films.find(f => f[1] === h[1])?.[0];
   $('bigLinks').innerHTML =
+    (film ? `<button class="pill" data-f="${film}">Play the film</button>` : '') +
     `<a href="${base}.pdf">A3 PDF for printing</a><a href="${base}.png">Full-size PNG, 3369 × 4761</a>` +
     (h?.[4] ? `<a href="social/${h[4]}-post.png">Social post</a><a href="social/${h[4]}-story.png">Story</a>` : '');
   $('make').hidden = !p || p.fixed;
@@ -302,7 +309,7 @@ $('big').addEventListener('close', () => {
   history.replaceState(null, '', location.pathname);
 });
 addEventListener('keydown', e => {
-  if (!$('big').open) return;
+  if (!$('big').open || $('film').open) return;
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
 });

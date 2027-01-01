@@ -15,6 +15,7 @@ import {
   round,
   clamp,
   mix,
+  random,
   sheet,
   oval,
   fit,
@@ -73,8 +74,8 @@ const inset = (P, k, x = 0, y = 0) => {
   return P.map(([a, b]) => [cx + (a - cx) * k + x, cy + (b - cy) * k + y]);
 };
 
-function accident(g, rnd, f) {
-  // an ice cream, dropped: f is the flavour
+function accident(g, rnd, f, part) {
+  // an ice cream, dropped: f is the flavour, part is 'puddle' or 'cone' if only one of them is wanted
   const blob = (P, c) => {
       g.fillStyle = c;
       g.beginPath();
@@ -94,9 +95,12 @@ function accident(g, rnd, f) {
     g.quadraticCurveTo(...at(518, 0), ...at(506, 7));
     g.closePath();
   };
-  blob(inset(PUDDLE, 1, 12, 17), SHADOW);
-  blob(PUDDLE, f.edge);
-  blob(inset(PUDDLE, 0.9, -6, -9), f.top);
+  if (part !== 'cone') {
+    blob(inset(PUDDLE, 1, 12, 17), SHADOW);
+    blob(PUDDLE, f.edge);
+    blob(inset(PUDDLE, 0.9, -6, -9), f.top);
+  }
+  if (part === 'puddle') return;
   const ball = Array.from({ length: 46 }, (_, i) => {
     const a = (i / 46) * TAU,
       r = 156 + 6 * sin(a * 9 + 1) + 5 * sin(a * 14);
@@ -203,6 +207,38 @@ function accident(g, rnd, f) {
   }
 }
 
+function lawn(g, bleed) {
+  // what the blanket lies on; only a film is tall enough to see it
+  const r = random(3);
+  g.fillStyle = '#3f9a4a';
+  g.fillRect(0, -bleed, W, H + 2 * bleed);
+  for (const c of ['#2f8340', '#5bb35a', '#2a7438']) {
+    g.strokeStyle = c;
+    g.lineWidth = 5;
+    g.lineCap = 'round';
+    g.beginPath();
+    for (let i = 0; i < 620; i++) {
+      const x = r() * W,
+        y = i % 2 ? -r() * bleed : H + r() * bleed;
+      g.moveTo(x, y);
+      g.lineTo(x + (r() - 0.5) * 26, y - 20 - r() * 26);
+    }
+    g.stroke();
+  }
+  g.fillStyle = CLOTH;
+  g.fillRect(0, -96, W, 97);
+  g.strokeStyle = CLOTH;
+  g.lineWidth = 6;
+  g.beginPath(); // the fringe
+  for (let x = 7; x < W; x += 17) {
+    g.moveTo(x, -92);
+    g.lineTo(x + (r() - 0.5) * 9, -124);
+    g.moveTo(x, H + 70);
+    g.lineTo(x + (r() - 0.5) * 9, H + 106);
+  }
+  g.stroke();
+}
+
 const CLOTHS = [
   ['#e9363d', '#f59a94'],
   ['#2b62d6', '#95b0ea'],
@@ -248,12 +284,15 @@ const FLAVOURS = [
   },
 ]; // stracciatella
 
-export default function ants({ rnd, d, S, still, first }) {
+export default function ants({ rnd, d, S, still, first, bleed = 0, stage = {} }) {
   const [RED, PINK] = CLOTHS[first ? 0 : (rnd() * 4) | 0],
     flavour = FLAVOURS[first ? 0 : (rnd() * 4) | 0];
-  const cloth = sheet(W * S, H * S),
+  const tall = H + 2 * bleed,
+    cloth = sheet(W * S, tall * S),
     c = cloth.getContext('2d');
   c.scale(S, S);
+  c.translate(0, bleed);
+  if (bleed) lawn(c, bleed);
   c.fillStyle = CLOTH;
   c.fillRect(0, 0, W, H);
   for (let j = 0; j < 13; j++)
@@ -263,7 +302,7 @@ export default function ants({ rnd, d, S, still, first }) {
         c.fillRect(i * SQUARE, TOP + j * SQUARE, SQUARE + 0.4, SQUARE + 0.4);
       }
   c.fillStyle = CLOTH;
-  c.fillRect(0, FOOT, W, H);
+  c.fillRect(0, FOOT, W, H - FOOT + (bleed && 74));
   c.strokeStyle = RED;
   c.lineWidth = 4;
   c.setLineDash([15, 10]);
@@ -274,7 +313,15 @@ export default function ants({ rnd, d, S, still, first }) {
   c.lineTo(W, FOOT + 9);
   c.stroke();
   c.setLineDash([]);
-  accident(c, rnd, flavour);
+  const { falls } = stage, // in a film: when the ice cream lands, and how each ant gets to its place
+    parts = {};
+  if (falls)
+    for (const part of ['puddle', 'cone']) {
+      const q = (parts[part] = sheet(W * S, H * S)).getContext('2d');
+      q.scale(S, S);
+      accident(q, rnd, flavour, part);
+    }
+  else accident(c, rnd, flavour);
 
   /* lanes: contours of the letters, each a little further in than the last */
   const size = fit(c, 'Ants', 'Ranchers', 1012),
@@ -377,13 +424,47 @@ export default function ants({ rnd, d, S, still, first }) {
         ? [x - (ty / n) * 9, y + (tx / n) * 9, atan2(ty, tx)]
         : [x, y, atan2(ty, tx)];
   };
+  if (stage.comes) for (const a of A) a.way = stage.comes(a.L.kind, where(a, 5), rnd);
+  const coming = (a, t) => {
+    // from the edge of the blanket to its place, not quite in a straight line
+    const [x0, y0, from, long] = a.way,
+      at = t => {
+        const [x, y] = where(a, t),
+          u = (t - from) / long,
+          off = 26 * sin(u * 9 + a.ring) * sin(PI * u),
+          n = hypot(x - x0, y - y0) || 1;
+        return [mix(x0, x, u) - (off * (y - y0)) / n, mix(y0, y, u) + (off * (x - x0)) / n];
+      },
+      [x, y] = at(t),
+      [u, v] = at(t + 0.02);
+    return [x, y, atan2(v - y, u - x)];
+  };
   let last = null,
     sugar = [];
 
-  return (g, t, p) => {
+  const draw = (g, t, p) => {
+    const M = g.getTransform();
     const dt = last === null ? 0 : clamp(t - last, 0, 0.1);
     last = t;
-    g.drawImage(cloth, 0, 0, W, H);
+    g.drawImage(cloth, 0, -bleed, W, tall);
+    if (falls && t > falls - 0.42) {
+      const u = (t - falls) / 0.42,
+        q = clamp((t - falls) / 0.7),
+        [k, l] = [u < 0 ? 1 + 2.4 * u * u : 1 + 0.1 * Math.exp(-u * 3) * sin(u * 9), 1 - 0.8 * (1 - q) ** 3];
+      for (const [part, z] of u < 0
+        ? [['cone', k]]
+        : [
+            ['puddle', l],
+            ['cone', k],
+          ]) {
+        g.save();
+        g.translate(470, 1105);
+        g.scale(z, z);
+        if (u < 0) g.rotate(-1.1 * u * u);
+        g.drawImage(parts[part], -470, -1105, W, H);
+        g.restore();
+      }
+    }
     if (p.tap) sugar = [...sugar, { x: p.x, y: p.y, t }].slice(-4);
     sugar = sugar.filter(c => t - c.t < 15);
     for (const c of sugar) {
@@ -403,7 +484,9 @@ export default function ants({ rnd, d, S, still, first }) {
     const lure = sugar.map(c => [c.x, c.y, 260, 31]);
     if (p.on) lure.push([p.x, p.y, 120, 16]);
     for (const a of A) {
-      let [x, y, h] = where(a, t),
+      if (a.way && t < a.way[2]) continue;
+      const late = a.way && t < a.way[2] + a.way[3];
+      let [x, y, h] = late ? coming(a, t) : where(a, t),
         busy = false;
       for (const [lx, ly, reach, r] of lure)
         if (hypot(x - lx, y - ly) < reach * (0.55 + 0.45 * a.k)) {
@@ -440,20 +523,21 @@ export default function ants({ rnd, d, S, still, first }) {
         ant(g, step);
         g.restore();
       } else {
-        const ca = cos(a.a) * S,
-          sa = sin(a.a) * S;
-        g.setTransform(ca, sa, -sa, ca, a.x * S, a.y * S);
+        const ca = cos(a.a) * M.a,
+          sa = sin(a.a) * M.a;
+        g.setTransform(ca, sa, -sa, ca, a.x * M.a + M.e, a.y * M.a + M.f);
         g.drawImage(sprite, step * 44 * k0, 0, 44 * k0, 30 * k0, -22, -15, 44, 30);
       }
       if (a.L.kind === 1 && a.L.v < 0) {
-        g.setTransform(S, 0, 0, S, 0, 0);
+        g.setTransform(M);
         g.fillStyle = a.k > 0.5 ? flavour.top : '#eda955';
         g.beginPath();
         oval(g, a.x + 13 * cos(a.a), a.y + 13 * sin(a.a), 5.2);
         g.fill();
       }
     }
-    g.setTransform(S, 0, 0, S, 0, 0);
+    g.setTransform(M);
     small(g, d, INK, { top: 70, bottom: 1502 });
   };
+  return draw;
 }

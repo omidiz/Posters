@@ -361,7 +361,7 @@ function person(g, p, t, look) {
   g.restore();
 }
 
-export default function yawn({ rnd, d }) {
+export default function yawn({ rnd, d, bleed = 0, stage = {} }) {
   const pick = a => a[(rnd() * a.length) | 0],
     P = [],
     rows = [
@@ -458,35 +458,38 @@ export default function yawn({ rnd, d }) {
     size = 0,
     rest = 0,
     spots = [];
-  const spread = (from, t) => {
+  const { starts } = stage; // in a film: [when, who, how slowly it travels]
+  const spread = (from, t, slow = 1) => {
     // everyone not already yawning catches it, sooner if they are closer
     begun = t;
     let end = 0;
     for (const p of P) {
-      const wait = p === from ? 0 : hypot(p.x - from.x, (p.y - from.y) * 1.5) / 330 + 0.25 + p.lag * 0.9;
+      const wait = p === from ? 0 : (hypot(p.x - from.x, (p.y - from.y) * 1.5) / 330 + 0.25 + p.lag * 0.9) * slow;
       if (t - p.at > LONG || t < p.at) {
         p.at = t + wait;
         if (p !== boss) end = max(end, p.at);
       }
     }
-    if (from !== boss) boss.at = end + 0.7;
+    if (from !== boss) boss.at = end + 0.7 * slow;
   };
 
-  return (g, t, p) => {
+  const draw = (g, t, p) => {
     if (!size) {
       size = fit(g, word, 'Oi', 1023);
       rest = rise(g, 'Y', 'Oi', size);
       font(g, 'Oi', size);
       spots = [...word].map((c, i) => g.measureText(word.slice(0, i)).width);
     }
-    if (p.tap)
+    if (starts) {
+      for (const s of starts) if (begun < s[0] && t >= s[0]) spread(P[s[1]], t, s[2]);
+    } else if (p.tap)
       spread(
         P.reduce((a, b) => (hypot(b.x - p.x, b.y - p.y) < hypot(a.x - p.x, a.y - p.y) ? b : a)),
         t,
       );
     else if (t - begun > 13 || t < begun) spread(P[p.still ? 2 : (rnd() * 10) | 0], t - (p.still ? 3.3 : 0.1));
     g.fillStyle = d.ground;
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, -bleed, W, H + 2 * bleed);
     font(g, 'Oi', size);
     g.fillStyle = INK;
     spots.forEach((x, i) => {
@@ -513,6 +516,8 @@ export default function yawn({ rnd, d }) {
     g.fillStyle = '#5b2149';
     g.fillRect(0, TABLE, W, 12);
     small(g, d, INK, { bottom: 9999 });
-    small(g, d, '#ffd3e2', { top: -99, bottom: 1500 });
+    small(g, d, '#ffd3e2', { top: bleed ? 9999 : -99, bottom: 1500 });
   };
+  draw.tell = t => P.flatMap((p, i) => (p.at > t - 1 / 30 && p.at <= t ? [[i, p.x, p.row, p.lag]] : [])); // for the sound of a film
+  return draw;
 }

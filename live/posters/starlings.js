@@ -1,7 +1,10 @@
 // Starlings: one folding sheet of birds
 import { W, H, TAU, sin, cos, exp, min, max, hypot, font, fit, put, small } from '../kit.js';
 
-export default function starlings({ rnd, d }) {
+export default function starlings({ rnd, d, bleed = 0, stage = {} }) {
+  const perch = (t, p) =>
+      p.on ? [p.x, p.y, 0.3] : [905 + 70 * sin(t * 0.31), 300 + 60 * sin(t * 0.47), 0.55 + 0.2 * sin(t * 0.5)],
+    { hawk = perch, scare = (t, x, y) => [[x, y, 135]] } = stage; // the falcon, and the places the birds keep away from
   const N = 5200,
     B = Array.from({ length: N }, () => ({
       s: rnd() * 2 - 1,
@@ -20,13 +23,13 @@ export default function starlings({ rnd, d }) {
 
   return (g, t, p) => {
     g.fillStyle = '#ffc894';
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, -bleed, W, H + 2 * bleed);
     g.fillStyle = '#ff5f3a';
     g.beginPath();
     g.arc(770, 1085, 285, 0, TAU);
     g.fill();
-    const fx = p.on ? p.x : 905 + 70 * sin(t * 0.31),
-      fy = p.on ? p.y : 300 + 60 * sin(t * 0.47),
+    const [fx, fy, turn, fold = 0] = hawk(t, p),
+      near = scare(t, fx, fy),
       T = t * 0.55;
     g.fillStyle = g.strokeStyle = '#21122b';
     for (const plot of plots) plot.length = 0;
@@ -41,12 +44,14 @@ export default function starlings({ rnd, d }) {
         k = -0.24;
       let X = 540 + x * c - y * k,
         Y = 610 + x * k + y * c;
-      const dx = X - fx,
-        dy = Y - fy,
-        h = hypot(dx, dy) + 0.01,
-        u = 135 * exp(-((h / 135) ** 2));
-      X += (dx / h) * u;
-      Y += (dy / h) * u;
+      for (const [hx, hy, far, push = 1, soft = 0] of near) {
+        const dx = X - hx,
+          dy = Y - hy,
+          h = hypot(dx, dy) + 0.01,
+          u = far * push * exp(-(((h + soft * b.j) / far) ** 2));
+        X += (dx / h) * u;
+        Y += (dy / h) * u;
+      }
       const z = b.z * (6.4 + 2.2 * sin(w)),
         f = sin(t * 13 + b.a * 5) * 0.75 - 0.15,
         a = 0.5 * sin(s * 3 + T) + (b.a - 3) * 0.13,
@@ -73,7 +78,8 @@ export default function starlings({ rnd, d }) {
     }
     g.save();
     g.translate(fx, fy);
-    g.rotate(p.on ? 0.3 : 0.55 + 0.2 * sin(t * 0.5));
+    g.rotate(turn);
+    if (fold) g.scale(1 - 0.55 * fold, 1 + 0.15 * fold);
     g.fillStyle = '#d3202f';
     g.beginPath();
     const f = 5 * sin(t * 6);
@@ -109,11 +115,14 @@ export default function starlings({ rnd, d }) {
     }
     small(g, d, '#21122b', { bottom: 4000 });
     g.fillStyle = '#ffc894';
+    g.globalAlpha = d.title ?? 1;
     put(g, 'Starlings', 'Instrument', fit(g, 'Starlings', 'Instrument', 1023), 50, 1398);
+    g.globalAlpha = d.show ?? 1;
     font(g, 'Hanken', 32);
     d.lines.forEach((l, i) => g.fillText(l, 50, 1504 + i * 40));
     g.textAlign = 'right';
     g.fillText('Free', W - 50, 1544);
     g.textAlign = 'left';
+    g.globalAlpha = 1;
   };
 }

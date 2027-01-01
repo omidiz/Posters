@@ -91,7 +91,8 @@ export const rise = (g, s, name, size) => {
   return g.measureText(s).actualBoundingBoxAscent;
 };
 export const small = (g, d, col, { top = 78, bottom = 1500 } = {}) => {
-  // the line along the top and the lines at the foot
+  // the line along the top and the lines at the foot; a film can fade them in with d.show and d.foot
+  g.globalAlpha = d.show ?? 1;
   g.fillStyle = col;
   font(g, 'Hanken', 32);
   g.textAlign = 'left';
@@ -99,10 +100,12 @@ export const small = (g, d, col, { top = 78, bottom = 1500 } = {}) => {
   g.textAlign = 'right';
   g.fillText(d.when, W - 50, top);
   g.textAlign = 'left';
+  g.globalAlpha = d.foot ?? d.show ?? 1;
   d.lines.forEach((l, i) => g.fillText(l, 50, bottom + i * 40));
   g.textAlign = 'right';
   g.fillText('Free', W - 50, bottom + 40 * (d.lines.length - 1));
   g.textAlign = 'left';
+  g.globalAlpha = 1;
 };
 export const inked = (w, h, q, draw) => {
   // draw lettering small and hand back how covered each cell is, 0 to 1

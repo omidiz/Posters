@@ -5,3 +5,4 @@ source/*.npz
 source/*.wav
 source/*.mp4
 source/pages/
+source/*.json

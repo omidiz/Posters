@@ -16,6 +16,7 @@ import {
   clamp,
   mix,
   ease,
+  random,
   oval,
   font,
   fit,
@@ -180,22 +181,26 @@ function flower(g, x, y, k, a) {
   g.restore();
 }
 
-export default function waggle({ rnd, d, S, first }) {
+export default function waggle({ rnd, d, S, first, bleed = 0 }) {
+  const tall = H + 2 * bleed;
   const comb = document.createElement('canvas');
   comb.width = round(W * S);
-  comb.height = round(H * S);
+  comb.height = round(tall * S);
   {
     const c = comb.getContext('2d'),
       r = 43,
       w = r * 3 ** 0.5;
     c.scale(S, S);
+    c.translate(0, bleed);
     c.fillStyle = '#ffd766';
-    c.fillRect(0, 0, W, H);
-    for (let j = -1; j < 27; j++)
+    c.fillRect(0, -bleed, W, tall);
+    const more = random(9),
+      over = bleed ? 6 : 0; // rows of cells above and below the page
+    for (let j = -1 - over; j < 27 + over; j++)
       for (let i = -1; i < 17; i++) {
         const x = (i + (j & 1) / 2) * w,
           y = j * r * 1.5,
-          u = rnd(),
+          u = (j < -1 || j > 26 ? more : rnd)(),
           hex = k => {
             c.beginPath();
             for (let q = 0; q < 6; q++) c.lineTo(x + k * sin((q * PI) / 3), y + k * cos((q * PI) / 3));
@@ -269,7 +274,7 @@ export default function waggle({ rnd, d, S, first }) {
     return { L, R, at, x, y, a: atan2(s * ds + c * dq, c * ds - s * dq), wag: 0 };
   };
 
-  return (g, t, p) => {
+  const draw = (g, t, p) => {
     const dt = last === null ? 0 : clamp(t - last, 0, 0.1);
     last = t;
     if (p.tap) {
@@ -292,14 +297,14 @@ export default function waggle({ rnd, d, S, first }) {
     const m = place();
     if (!me) me = { a: m.a };
     me.a += turn(m.a - me.a) * (p.still ? 1 : 1 - exp(-dt * 11));
-    g.drawImage(comb, 0, 0, W, H);
+    g.drawImage(comb, 0, -bleed, W, tall);
 
     g.fillStyle = SUN;
     g.beginPath();
     oval(g, X, 0, 118);
     g.fill();
     g.beginPath();
-    for (let i = 0; i < 13; i++) {
+    for (let i = bleed ? -13 : 0; i < 13; i++) {
       const q = (PI * (i + 0.5)) / 13 + 0.05 * sin(t * 0.6),
         r = i & 1 ? 168 : 196,
         w = 0.062;
@@ -384,5 +389,8 @@ export default function waggle({ rnd, d, S, first }) {
     const deg = round((abs(b) * 180) / PI);
     g.fillText(`${deg}° ${b < 0 ? 'left' : 'right'} of the sun, ${far(plot).toFixed(1)} km`, W - 50, 1500);
     g.textAlign = 'left';
+    draw.now = { wag: m.wag > 0, u, run, x: m.x };
   };
+  draw.tell = () => draw.now; // for the sound of a film
+  return draw;
 }

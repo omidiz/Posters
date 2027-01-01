@@ -1,4 +1,4 @@
-"""Grow the lichen on its stone (Gray-Scott reaction and diffusion) and save the result for live/live.js to carry on from."""
+"""Grow the lichen on its stone (Gray-Scott reaction and diffusion) and save the result for live/posters/lichen.js to carry on from."""
 import io, os, numpy as np
 from numba import njit, prange
 from PIL import Image, ImageDraw, ImageFont
@@ -29,6 +29,8 @@ rng = np.random.default_rng(11); a = np.ones((h, w), np.float32); c = np.zeros((
 for _ in range(150):
     x, y, r = rng.integers(w), rng.integers(h), rng.uniform(3, 8)
     if mask[y, x] < .1: c[(xx - x) ** 2 + (yy - y) ** 2 < r * r] = .6
-grow(a, c, mask, 9000)
+age = np.full((h, w), 255, np.uint8)                       # when each spot appeared, for the film
+for i in range(180): grow(a, c, mask, 50); age[(c > .17) & (age == 255)] = i
 Image.fromarray(np.uint8(np.clip(np.stack([a, c * 2, a * 0], 2), 0, 1) * 255)).save(f'{live}/lichen.png', optimize=True)
+Image.fromarray(age).save(f'{live}/lichen-age.png', optimize=True)
 print('coverage', round(float((c > .17).mean()), 2))

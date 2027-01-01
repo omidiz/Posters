@@ -1,7 +1,8 @@
 #!/bin/sh
 # ./make.sh posters        draw the artwork, then write every A3 poster and social image
 # ./make.sh live           grow the lichen, then write the print files of the live posters
-# ./make.sh teaser sunny   render one teaser, picture and sound
+# ./make.sh teaser sunny   render one teaser of the hall, picture and sound
+# ./make.sh film wind      the same for a live poster
 set -e
 cd "$(dirname "$0")"
 OUT="${OUT:-..}"
@@ -27,5 +28,12 @@ case "$1" in
          python3 "teaser_$n.py" mix "$out" ;;
     esac
     ;;
-  *) sed -n 2,4p "$0"; exit 1 ;;
+  film)
+    out="$OUT/teasers/happening-anyway"; mkdir -p "$out"
+    node film.cjs "$2"
+    python3 film_sound.py "$2" "$out/$2.mp4"
+    at=9.9; if [ "$2" = fireflies ]; then at=9.27; fi    # just after they have flashed
+    ffmpeg -y -loglevel error -ss $at -i "$2-silent.mp4" -frames:v 1 "$out/$2-cover.png"
+    ;;
+  *) sed -n 2,5p "$0"; exit 1 ;;
 esac

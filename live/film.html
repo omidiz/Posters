@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Film</title><style>body{margin:0;background:#17130f}canvas{display:block;height:100vh;margin:auto}</style><canvas id="c"></canvas>
+<script type="module">
+// film.html?id=wind plays a film without its sound. source/film.cjs asks for the frames one by one instead (&wait).
+import { shoot, FPS, SECONDS } from './films.js';
+const q = new URLSearchParams(location.search), c = document.getElementById('c');
+try {
+  window.film = await shoot(c, q.get('id'));
+  window.ready = 'ok';
+  if (!q.has('wait')) { let k = 0, start = performance.now(); const go = () => { const n = Math.floor((performance.now() - start) / 1000 * FPS); while (k <= n && k < FPS * SECONDS) film.frame(k++); if (k < FPS * SECONDS) requestAnimationFrame(go); }; go(); }
+} catch (e) { window.ready = String(e.stack); }
+</script>
