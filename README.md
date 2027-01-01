@@ -1,11 +1,16 @@
 # Posters
 
-Two series of posters, all drawn by code.
+Twenty-eight posters drawn by code, and the website they hang on.
+
+### **[omidi-posters.pages.dev](https://omidi-posters.pages.dev/)**
+
+[![The opening of the website: the word Posters in the lettering of the live poster beside it, which shows four sheets blowing on a washing line](.github/site.webp)](https://omidi-posters.pages.dev/)
 
 - **Happening anyway:** twelve live posters for events nobody organises, from a windy washing day to the eclipse of August 2027. They draw themselves in the browser, move, and react to the pointer. Each one also has a ten-second film with sound.
 - **Tallow Street Hall:** sixteen halftone posters and ten animated teasers for the events of a hall that doesn't exist.
+- **The website:** plain JavaScript, a small server and a database. Visitors can draw a new version of a live poster and [hang it on a wall](https://omidi-posters.pages.dev/#kept) that everybody sees.
 
-**[See them in the gallery](https://omidi-posters.pages.dev/)**
+Click a poster to open it.
 
 <p><a href="https://omidi-posters.pages.dev/#wind"><img src="assets/live/wind.webp" width="16%" alt="wind poster"></a>
 <a href="https://omidi-posters.pages.dev/#starlings"><img src="assets/live/starlings.webp" width="16%" alt="starlings poster"></a>
@@ -19,22 +24,22 @@ Two series of posters, all drawn by code.
 <a href="https://omidi-posters.pages.dev/#frost"><img src="assets/live/frost.webp" width="16%" alt="frost poster"></a>
 <a href="https://omidi-posters.pages.dev/#eclipse"><img src="assets/live/eclipse.webp" width="16%" alt="eclipse poster"></a>
 <a href="https://omidi-posters.pages.dev/#lichen"><img src="assets/live/lichen.webp" width="16%" alt="lichen poster"></a></p>
-<p><a href="posters/01-wax.png"><img src="assets/posters/01-wax.webp" width="12%" alt="wax poster"></a>
-<a href="posters/02-sardine-supper.png"><img src="assets/posters/02-sardine-supper.webp" width="12%" alt="sardine supper poster"></a>
-<a href="posters/03-late-show.png"><img src="assets/posters/03-late-show.webp" width="12%" alt="late show poster"></a>
-<a href="posters/04-ripe.png"><img src="assets/posters/04-ripe.webp" width="12%" alt="ripe poster"></a>
-<a href="posters/05-sunny.png"><img src="assets/posters/05-sunny.webp" width="12%" alt="sunny poster"></a>
-<a href="posters/06-spiky.png"><img src="assets/posters/06-spiky.webp" width="12%" alt="spiky poster"></a>
-<a href="posters/07-your-move.png"><img src="assets/posters/07-your-move.webp" width="12%" alt="your move poster"></a>
-<a href="posters/08-dance-till-ten.png"><img src="assets/posters/08-dance-till-ten.webp" width="12%" alt="dance till ten poster"></a></p>
-<p><a href="posters/09-loud-gig.png"><img src="assets/posters/09-loud-gig.webp" width="12%" alt="loud gig poster"></a>
-<a href="posters/10-low-notes-concert.png"><img src="assets/posters/10-low-notes-concert.webp" width="12%" alt="low notes concert poster"></a>
-<a href="posters/11-macbeth-theatre.png"><img src="assets/posters/11-macbeth-theatre.webp" width="12%" alt="macbeth theatre poster"></a>
-<a href="posters/12-ha-ha-comedy.png"><img src="assets/posters/12-ha-ha-comedy.webp" width="12%" alt="ha ha comedy poster"></a>
-<a href="posters/13-plain-talk-conference.png"><img src="assets/posters/13-plain-talk-conference.webp" width="12%" alt="plain talk conference poster"></a>
-<a href="posters/14-knotty-conference.png"><img src="assets/posters/14-knotty-conference.webp" width="12%" alt="knotty conference poster"></a>
-<a href="posters/15-look-exhibition.png"><img src="assets/posters/15-look-exhibition.webp" width="12%" alt="look exhibition poster"></a>
-<a href="posters/16-book-fair.png"><img src="assets/posters/16-book-fair.webp" width="12%" alt="book fair poster"></a></p>
+<p><a href="https://omidi-posters.pages.dev/#wax"><img src="assets/posters/01-wax.webp" width="12%" alt="wax poster"></a>
+<a href="https://omidi-posters.pages.dev/#sardine-supper"><img src="assets/posters/02-sardine-supper.webp" width="12%" alt="sardine supper poster"></a>
+<a href="https://omidi-posters.pages.dev/#late-show"><img src="assets/posters/03-late-show.webp" width="12%" alt="late show poster"></a>
+<a href="https://omidi-posters.pages.dev/#ripe"><img src="assets/posters/04-ripe.webp" width="12%" alt="ripe poster"></a>
+<a href="https://omidi-posters.pages.dev/#sunny"><img src="assets/posters/05-sunny.webp" width="12%" alt="sunny poster"></a>
+<a href="https://omidi-posters.pages.dev/#spiky"><img src="assets/posters/06-spiky.webp" width="12%" alt="spiky poster"></a>
+<a href="https://omidi-posters.pages.dev/#your-move"><img src="assets/posters/07-your-move.webp" width="12%" alt="your move poster"></a>
+<a href="https://omidi-posters.pages.dev/#dance-till-ten"><img src="assets/posters/08-dance-till-ten.webp" width="12%" alt="dance till ten poster"></a></p>
+<p><a href="https://omidi-posters.pages.dev/#loud-gig"><img src="assets/posters/09-loud-gig.webp" width="12%" alt="loud gig poster"></a>
+<a href="https://omidi-posters.pages.dev/#low-notes-concert"><img src="assets/posters/10-low-notes-concert.webp" width="12%" alt="low notes concert poster"></a>
+<a href="https://omidi-posters.pages.dev/#macbeth-theatre"><img src="assets/posters/11-macbeth-theatre.webp" width="12%" alt="macbeth theatre poster"></a>
+<a href="https://omidi-posters.pages.dev/#ha-ha-comedy"><img src="assets/posters/12-ha-ha-comedy.webp" width="12%" alt="ha ha comedy poster"></a>
+<a href="https://omidi-posters.pages.dev/#plain-talk-conference"><img src="assets/posters/13-plain-talk-conference.webp" width="12%" alt="plain talk conference poster"></a>
+<a href="https://omidi-posters.pages.dev/#knotty-conference"><img src="assets/posters/14-knotty-conference.webp" width="12%" alt="knotty conference poster"></a>
+<a href="https://omidi-posters.pages.dev/#look-exhibition"><img src="assets/posters/15-look-exhibition.webp" width="12%" alt="look exhibition poster"></a>
+<a href="https://omidi-posters.pages.dev/#book-fair"><img src="assets/posters/16-book-fair.webp" width="12%" alt="book fair poster"></a></p>
 
 ## What's here
 
@@ -86,6 +91,8 @@ The events are real, so here is where the facts on four of them come from:
 - **Sound.** Every soundtrack is synthesised in NumPy: no samples or recordings. Low notes plays Bach and Sunny opens with Grieg's *Morning Mood*, both long out of copyright.
 
 ## How the website works
+
+[![The shared wall: twelve versions of live posters, each with its name and number](.github/wall.webp)](https://omidi-posters.pages.dev/#kept)
 
 The page is plain HTML, CSS and JavaScript with no framework. [Cloudflare Pages](https://developers.cloudflare.com/pages/) hosts it. Every push to `main` runs [`build.sh`](build.sh), which copies what visitors need into `dist/`, and puts it online.
 
