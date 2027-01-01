@@ -367,10 +367,13 @@ const tile = ({ poster, seed }) => {
   hungNear.observe(b);
   return b;
 };
+// empty frames keep the room free, so a link to something further down lands where it should
+$('tiles').innerHTML = '<div aria-hidden="true"><span></span>&nbsp;<small>&nbsp;</small></div>'.repeat(12);
 async function readWall() {
   try {
     const { kept, more } = await ask('wall' + (oldest ? '?before=' + oldest : ''));
     const tiles = kept.filter(k => posters.some(p => p.id === k.poster)).map(tile);
+    if (!oldest) $('tiles').replaceChildren();
     $('tiles').append(...tiles);
     if (oldest) tiles[0]?.focus();
     oldest = kept.at(-1)?.id;
