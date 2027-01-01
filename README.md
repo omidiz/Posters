@@ -110,6 +110,10 @@ npx wrangler d1 execute posters --local --file server/schema.sql
 ```
 
 ```bash
+npx wrangler d1 execute posters --local --file server/first.sql
+```
+
+```bash
 npx wrangler pages dev dist
 ```
 
