@@ -9,3 +9,4 @@ source/*.json
 dist/
 .wrangler/
 .dev.vars
+/s-*.png
