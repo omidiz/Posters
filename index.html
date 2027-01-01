@@ -48,6 +48,7 @@ section,footer{padding:clamp(48px,7vw,112px) var(--side)}
 .hero>div:first-child{padding-block:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:24px;justify-content:space-between}
 .hero h1{color:inherit;line-height:.95;white-space:nowrap}
 .hero :focus-visible{outline-color:currentColor}
+.hero .links,.hero .pick{position:relative;z-index:1} /* the title's box is taller than its letters and would cover them */
 #lead{position:relative;height:100%;aspect-ratio:1123/1587;max-width:52vw;overflow:hidden;background:var(--hero)}
 #lead>*{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;aspect-ratio:1123/1587;touch-action:pan-y;animation:come .4s}
 @keyframes come{from{opacity:0}}
