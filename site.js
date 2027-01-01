@@ -82,13 +82,13 @@ let on = -1,
   lead = null,
   turn = 0,
   busy = false;
-$('pick').innerHTML = posters.map((p, i) => `<button data-i="${i}">${p.name}</button>`).join('');
 const setTitle = p => {
   const h = $('title');
   h.style.fontFamily = `"${p.face}",Modak,sans-serif`;
   h.style.fontSize = '100px';
   const w = h.firstElementChild.getBoundingClientRect().width;
-  h.style.fontSize = Math.min((100 * h.clientWidth) / w, innerHeight * 0.5) + 'px';
+  const high = getComputedStyle(h).display === 'flex' ? h.clientHeight : innerHeight * 0.5; // stacked, the title has a fixed height, so the poster under it stays put
+  h.style.fontSize = Math.min((100 * h.clientWidth) / w, high) + 'px';
 };
 async function feature(i) {
   if (busy) return;
@@ -248,15 +248,19 @@ async function show(id, seed = 7) {
   $('bigName').style.fontFamily = p ? `"${p.face}",sans-serif` : '';
   $('bigText').textContent = p ? `${p.lines.join(' ')} ${calm ? '' : p.hint + '.'}` : h[2];
   $('bigFull').href = base + '.png';
+  const first = seed === 7 ? '' : ' (first version)'; // the files were made from that one
   const film = p ? 'happening-anyway/' + id : films.find(f => f[1] === h[1])?.[0];
   $('bigLinks').innerHTML =
     (film ? `<button class="pill" data-f="${film}">Play the film</button>` : '') +
-    `<a href="${base}.pdf">A3 PDF for printing</a><a href="${base}.png">Full-size PNG, 3369 × 4761</a>` +
+    `<a href="${base}.pdf">A3 PDF for printing${first}</a><a href="${base}.png">Full-size PNG, 3369 × 4761${first}</a>` +
     (h?.[4] ? `<a href="social/${h[4]}-post.png">Social post</a><a href="social/${h[4]}-story.png">Story</a>` : '');
   $('make').hidden = !p || p.fixed;
+  $('hang').hidden = seed === 7; // the first version hangs on the page already
+  $('hang').disabled = false;
+  $('makeSay').textContent = '';
   if (!$('big').open) $('big').showModal();
   $('big').scrollTop = 0;
-  history.replaceState(null, '', '#' + id);
+  history.replaceState(null, '', '#' + id + (seed === 7 ? '' : '/' + seed));
   if (p) {
     const it = await live($('bigFull'), id, { seed, cap: 2 }).catch(() => null);
     if (me !== visit || !$('big').open) drop(it);
@@ -272,6 +276,7 @@ async function show(id, seed = 7) {
       .catch(() => {});
   }
 }
+const seedOf = text => (/^[1-9]\d{0,6}$/.test(text ?? '') && +text <= 2e6 ? +text : 7);
 const step = n => show(all[(all.indexOf(at) + n + all.length) % all.length]);
 $('bigFull').addEventListener('click', e => {
   if (posters.some(p => p.id === at)) e.preventDefault();
@@ -316,6 +321,151 @@ addEventListener('keydown', e => {
 $('posters').addEventListener('click', e => {
   const b = e.target.closest('[data-open]');
   if (b) show(b.dataset.open);
+});
+
+/* ---- the shared wall: the server keeps a name and a number for each poster, and this page draws it again from those */
+const ask = async (path, data) => {
+  const r = await fetch(
+      'api/' + path,
+      data && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) },
+    ),
+    back = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(back.error ?? 'The site didn’t answer. Please try again in a minute.');
+  return back;
+};
+let drawing = Promise.resolve(),
+  oldest;
+const hungNear = new IntersectionObserver(
+  es =>
+    es.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      hungNear.unobserve(target);
+      const [id, seed] = target.dataset.hung.split('/'),
+        c = document.createElement('canvas');
+      drawing = drawing // one at a time, so the page stays quick
+        .then(async () => {
+          const it = await mount(c, id, {
+            seed: +seed,
+            still: true,
+            scale: Math.min(0.5, (target.clientWidth * Math.min(2, devicePixelRatio || 1)) / W),
+          });
+          it.frame(0);
+          target.firstElementChild.append(c);
+          it.free();
+          await new Promise(r => setTimeout(r, 30));
+        })
+        .catch(() => {});
+    }),
+  { rootMargin: '300px' },
+);
+const tile = ({ poster, seed }) => {
+  const p = posters.find(x => x.id === poster),
+    b = document.createElement('button');
+  b.dataset.hung = `${poster}/${seed}`;
+  b.innerHTML = `<span style="background:${p.ground}"></span>${p.name}<small>No. ${seed}</small>`;
+  hungNear.observe(b);
+  return b;
+};
+async function readWall() {
+  try {
+    const { kept, more } = await ask('wall' + (oldest ? '?before=' + oldest : ''));
+    const tiles = kept.filter(k => posters.some(p => p.id === k.poster)).map(tile);
+    $('tiles').append(...tiles);
+    if (oldest) tiles[0]?.focus();
+    oldest = kept.at(-1)?.id;
+    $('older').hidden = !more;
+    $('tilesSay').textContent = $('tiles').children.length
+      ? ''
+      : 'Nothing hangs here yet. Open a poster above, draw another and hang the first one.';
+  } catch (e) {
+    $('tilesSay').textContent = 'The wall can’t be reached just now.';
+  }
+}
+$('older').onclick = readWall;
+$('tiles').addEventListener('click', e => {
+  const b = e.target.closest('[data-hung]');
+  if (!b) return;
+  const [id, seed] = b.dataset.hung.split('/');
+  show(id, +seed);
+});
+$('hang').onclick = async () => {
+  const seed = big?.seed,
+    poster = at;
+  if (!seed) return;
+  $('hang').disabled = true;
+  try {
+    const { already } = await ask('wall', { poster, seed });
+    if (!already) $('tiles').prepend(tile({ poster, seed }));
+    $('tilesSay').textContent = '';
+    if (at === poster && big?.seed === seed)
+      $('makeSay').textContent = already
+        ? 'Somebody hung this one before you.'
+        : 'It’s on the wall. The address of this page now leads straight to it.';
+  } catch (e) {
+    $('hang').disabled = false;
+    if (at === poster) $('makeSay').textContent = e.message;
+  }
+};
+// read the wall only when somebody gets near it
+new IntersectionObserver(
+  ([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    readWall();
+  },
+  { rootMargin: '800px' },
+).observe($('kept'));
+
+/* ---- writing to me: the robot check is fetched once somebody starts on the form */
+let robot = null;
+const say = (text, bad) => {
+  $('sent').textContent = text;
+  $('sent').classList.toggle('bad', !!bad);
+};
+const check = () =>
+  (robot ??= new Promise((done, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.onload = () =>
+      done(
+        turnstile.render('#check', {
+          sitekey: $('form').dataset.key,
+          action: 'message',
+          theme: 'light',
+          size: 'flexible',
+          'error-callback': () => true,
+        }),
+      );
+    s.onerror = () => {
+      robot = null;
+      s.remove();
+      fail(new Error('The robot check didn’t load. Please turn off any blocker for this page and try again.'));
+    };
+    document.head.append(s);
+  }));
+$('form').addEventListener('focusin', () => check().catch(() => {}), { once: true });
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('send');
+  b.disabled = true;
+  say('Sending…');
+  try {
+    const id = await check();
+    for (let n = 0; n < 40 && !turnstile.getResponse(id); n++) await new Promise(r => setTimeout(r, 250));
+    const token = turnstile.getResponse(id);
+    if (!token) throw new Error('Please finish the robot check above the button, then send it again.');
+    const { name, email, body } = Object.fromEntries(new FormData($('form')));
+    try {
+      await ask('message', { name, email, body, token });
+    } finally {
+      turnstile.reset(id); // a token works once
+    }
+    $('form').reset();
+    say('Thank you, it arrived.');
+  } catch (e) {
+    say(e.message, true);
+  }
+  b.disabled = false;
 });
 
 /* ---- halftone, with a light that follows the pointer */
@@ -387,5 +537,5 @@ ro.observe(cv);
 
 loadFont('Syne').catch(() => {}); // the heading of the series
 feature(0);
-const want = location.hash.slice(1);
-if (all.includes(want)) show(want);
+const [want, version] = location.hash.slice(1).split('/');
+if (all.includes(want)) show(want, seedOf(version));

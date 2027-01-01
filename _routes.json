@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/api/*", "/teasers/*"], "exclude": ["/teasers/*.png", "/teasers/happening-anyway/*.png"] }

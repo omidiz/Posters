@@ -7,19 +7,32 @@
 <meta name="description" content="Twenty-eight posters drawn by code: twelve live ones for events nobody organised, and sixteen for a hall that doesn't exist.">
 <meta property="og:title" content="Posters by Hossein Omidi">
 <meta property="og:description" content="Twenty-eight posters drawn by code. Twelve of them are live.">
-<meta property="og:image" content="https://omidiz.github.io/Posters/assets/share.jpg">
-<meta property="og:url" content="https://omidiz.github.io/Posters/">
+<meta property="og:image" content="https://omidi-posters.pages.dev/assets/share.jpg">
+<meta property="og:url" content="https://omidi-posters.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:image:alt" content="A wall of posters by Hossein Omidi">
+<meta name="theme-color" content="#55b9f3">
+<link rel="canonical" href="https://omidi-posters.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/modak.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/asap-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/asap-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Posters by Hossein Omidi","url":"https://omidi-posters.pages.dev/","image":"https://omidi-posters.pages.dev/assets/share.jpg","description":"Twenty-eight posters drawn by code, twelve of them live.","author":{"@type":"Person","name":"Hossein Omidi","url":"https://github.com/omidiz"}}
+</script>
 <style>
 @font-face{font-family:Modak;src:url(assets/fonts/modak.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Asap;font-weight:500;src:url(assets/fonts/asap-condensed-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Asap;font-weight:700;src:url(assets/fonts/asap-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#17130f;--yellow:#ffd23f;--pink:#ff9ccb;--blue:#2337c8;--mint:#9fe3c4;--green:#0b6b42;--red:#e8331a;--side:max(5vw,16px);--hero:#55b9f3;--hero-ink:#14265a}
+@font-face{font-family:Waiting;font-weight:500;src:local("Arial"),local("Helvetica"),local("Roboto"),local("Liberation Sans");size-adjust:79.5%}
+@font-face{font-family:Waiting;font-weight:700;src:local("Arial Bold"),local("Helvetica Bold"),local("Roboto Bold"),local("Liberation Sans Bold");size-adjust:74.0%}
+:root{color-scheme:light;--ink:#17130f;--yellow:#ffd23f;--pink:#ff9ccb;--blue:#2337c8;--mint:#9fe3c4;--green:#0b6b42;--red:#d92c14;--side:max(5vw,16px);--hero:#55b9f3;--hero-ink:#14265a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--hero);color:var(--ink);font:500 20px/1.4 Asap,"Arial Narrow",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--hero);color:var(--ink);font:500 20px/1.4 Asap,Waiting,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2{font-family:Modak,system-ui,sans-serif;font-weight:400;line-height:.86;text-wrap:balance}
 h1{font-size:clamp(60px,10.6vw,190px);color:var(--blue)}
@@ -93,6 +106,28 @@ input::-moz-range-track{height:8px;background:var(--ink);border-radius:4px}
 input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--red);border:5px solid var(--ink)}
 input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--red);border:5px solid var(--ink)}
 
+label{display:block}
+.press label{display:grid;grid-template-columns:1fr auto}
+.kept{background:var(--mint)}
+.kept h2{color:var(--blue)}
+.kept .lede{margin-top:20px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(20px,2.4vw,36px) clamp(12px,1.6vw,26px);margin-top:clamp(32px,4vw,60px)}
+.tiles button{display:block;width:100%;text-align:left;font-weight:700}
+.tiles span{display:block;position:relative;aspect-ratio:1123/1587;margin-bottom:10px;background:#0002;box-shadow:0 1px 3px #0003,0 14px 28px -16px #0007;transition:transform .2s}
+.tiles button:hover span{transform:rotate(-1.2deg) scale(1.03)}
+.tiles canvas{position:absolute;inset:0;width:100%;height:100%;animation:come .4s}
+.tiles small{display:block;font-size:17px;font-weight:500}
+#tilesSay:not(:empty),#older{margin-top:28px}
+.write{background:var(--pink);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,88px);align-items:start}
+.write h2{color:var(--blue)}
+.write .lede{margin-top:22px}
+.write input,.write textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:0;resize:vertical}
+.write label:first-child{margin-top:0}
+.write .pill{margin-top:20px}.write .pill:disabled{opacity:.6}
+.write form p{margin-top:16px}.write .small{font-size:17px}
+#check:not(:empty){margin-top:20px;min-height:65px}
+#sent:not(:empty){font-weight:700}#sent.bad::before{content:"Not sent. "}
+
 footer{background:var(--green);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px 60px}
 footer h2{color:var(--pink)}
 footer p{margin-top:18px;max-width:32em}
@@ -108,37 +143,48 @@ dialog img,dialog video{height:calc(100svh - 48px);width:auto;background:var(--i
 dialog video{aspect-ratio:9/16}
 dialog h3{font:400 58px/.9 Modak,system-ui,sans-serif;color:var(--yellow)}
 dialog p{margin:14px 0 22px}
+#makeSay{margin:0 0 12px}#makeSay:empty{display:none}#makeSay a{display:inline;padding:0}
 dialog a{display:block;padding-block:9px;font-weight:700}
 dialog nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 dialog nav button{min-height:46px;padding:0 18px;background:#fff;color:var(--ink);font-weight:700;border-radius:23px}
 #bigLinks .pill{justify-self:start;width:fit-content;background:var(--yellow);color:var(--ink);margin-bottom:8px}
 dialog :focus-visible{outline-color:var(--pink)}
 
-@media(max-width:900px){.reel,.reel.six{grid-template-columns:repeat(3,minmax(0,1fr))}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.press{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.reel,.reel.six{grid-template-columns:repeat(3,minmax(0,1fr))}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.press,.write{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center}dialog img{height:auto;max-height:72svh}dialog video{height:min(74svh,160vw)}dialog>div{width:100%;max-width:420px}}
 @media(max-width:900px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px),(max-aspect-ratio:1/1){.hero{height:auto;max-height:none;grid-template-columns:minmax(0,1fr);padding-inline:0}.hero>div:first-child{padding-inline:var(--side);padding-bottom:20px}#lead{width:100%;height:auto;max-width:none}}
-@media(max-width:700px){.reel,.reel.six{grid-template-columns:repeat(2,minmax(0,1fr))}.posters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px),(max-aspect-ratio:1/1){.hero{height:auto;max-height:none;grid-template-columns:minmax(0,1fr);padding-inline:0}.hero>div:first-child{padding-inline:var(--side);padding-bottom:20px}#lead{width:100%;height:auto;max-width:none}
+.hero h1{height:28vw;display:flex;align-items:center}#hint{display:block;min-height:1.32em}}
+@media(max-width:700px){.reel,.reel.six{grid-template-columns:repeat(2,minmax(0,1fr))}.posters{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
   <div>
-    <nav class="links" aria-label="Page"><a href="#new">New</a><a href="#films">Videos</a><a href="#wall">The hall</a><a href="https://github.com/omidiz/Posters">Source on GitHub</a></nav>
+    <nav class="links" aria-label="Page"><a href="#new">New</a><a href="#films">Videos</a><a href="#wall">The hall</a><a href="#write">Write to me</a><a href="https://github.com/omidiz/Posters">Source on GitHub</a></nav>
     <h1 id="title"><span>Posters</span></h1>
     <div>
-      <p class="lede">Two series by Hossein Omidi. Twelve for events nobody organised, sixteen for a hall that doesn’t exist. Code draws every one, and the one on this screen is being drawn now. <b id="hint"></b></p>
-      <div class="pick" id="pick" role="group" aria-label="Choose the poster shown here"></div>
+      <p class="lede">Two series by Hossein Omidi. Twelve for events nobody organised, sixteen for a hall that doesn’t exist. Code draws every one, and the one on this screen is being drawn now. <b id="hint">Blow on the washing.</b></p>
+      <div class="pick" id="pick" role="group" aria-label="Choose the poster shown here"><button data-i="0">Wind</button><button data-i="1">Starlings</button><button data-i="2">Ants</button><button data-i="3">Thunder</button><button data-i="4">Waggle dance</button><button data-i="5">Long shadows</button><button data-i="6">Fireflies</button><button data-i="7">Yawn</button><button data-i="8">Low tide</button><button data-i="9">Frost</button><button data-i="10">Eclipse</button><button data-i="11">Lichen</button></div>
     </div>
   </div>
   <div id="lead"><img src="assets/live/wind.webp" alt="" width="1123" height="1587"></div>
 </header>
 
+<main>
 <section class="new" id="new">
   <h2>Happening anyway</h2>
   <p class="lede">Wind, ants, fireflies, a yawn that goes round a meeting. Good events with no organiser and no tickets, so nobody made them a poster. These twelve draw themselves while you watch, and they notice you.</p>
   <div class="posters" id="posters"></div>
+</section>
+
+<section class="kept" id="kept">
+  <h2>Hang one yourself</h2>
+  <p class="lede">Code can draw these again with new weather, new birds or a new yawner, and every version has a number. Draw until you like one, then hang it here for everybody. The first few came with the wall.</p>
+  <div class="tiles" id="tiles"></div>
+  <p id="tilesSay" role="status"></p>
+  <button class="pill" id="older" hidden>Show older ones</button>
 </section>
 
 <section class="films" id="films">
@@ -167,6 +213,23 @@ dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-ite
   <canvas id="dots" role="img" aria-label="A shaded ball printed in two inks, redrawn as you move the sliders or the light"></canvas>
 </section>
 
+<section class="write" id="write">
+  <div>
+    <h2>Want a poster?</h2>
+    <p class="lede">Or a website, or somebody on your team who can make both move? Write to Hossein here.</p>
+  </div>
+  <form id="form" data-key="0x4AAAAAAHMYLrnYUxD8GO1H">
+    <label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+    <label for="email">Your email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+    <label for="body">Message</label><textarea id="body" name="body" rows="6" maxlength="4000" required></textarea>
+    <div id="check"></div>
+    <button class="pill" id="send">Send message</button>
+    <p id="sent" role="status"></p>
+    <p class="small">Only Hossein reads this. It’s deleted after a year and never passed on. Cloudflare checks that you’re not a robot.</p>
+  </form>
+</section>
+</main>
+
 <footer>
   <div>
     <h2>That’s the lot</h2>
@@ -175,11 +238,11 @@ dialog[open]{grid-template-columns:minmax(0,1fr);align-content:start;justify-ite
   <nav class="links" aria-label="More"><a href="https://github.com/omidiz/Posters">Source on GitHub</a><a href="https://github.com/omidiz">More projects</a><a href="#top">Back to top</a></nav>
 </footer>
 
-<dialog id="big" aria-labelledby="bigName"><a id="bigFull" aria-label="Open the full-size picture"><img id="bigImg" alt="" width="3369" height="4761"></a><div><h3 id="bigName"></h3><p id="bigText"></p><div id="make"><button class="pill" id="again">Draw another</button><button class="pill" id="keep">Save this one</button></div><div id="bigLinks"></div><nav><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></nav></div></dialog>
+<dialog id="big" aria-labelledby="bigName"><a id="bigFull" aria-label="Open the full-size picture"><img id="bigImg" alt="" width="3369" height="4761"></a><div><h3 id="bigName"></h3><p id="bigText"></p><div id="make"><button class="pill" id="again">Draw another</button><button class="pill" id="keep">Save this one</button><button class="pill" id="hang">Hang it on the wall</button></div><p id="makeSay" role="status"></p><div id="bigLinks"></div><nav><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></nav></div></dialog>
 
 <dialog id="film" aria-labelledby="filmName"><div><h3 id="filmName"></h3><p id="filmText"></p><a id="filmFile" download>Download the video, 1080 × 1920</a><nav><button id="filmShut">Close</button></nav></div></dialog>
 
 <script type="module" src="site.js"></script>
-<noscript><style>.films,.posters,.wall-head,.press{display:none}</style></noscript>
+<noscript><style>.films,.posters,.kept,.wall-head,.press,.write{display:none}</style></noscript>
 </body>
 </html>

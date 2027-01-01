@@ -6,3 +6,6 @@ source/*.wav
 source/*.mp4
 source/pages/
 source/*.json
+dist/
+.wrangler/
+.dev.vars

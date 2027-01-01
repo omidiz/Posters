@@ -5,20 +5,20 @@ Two series of posters, all drawn by code.
 - **Happening anyway:** twelve live posters for events nobody organises, from a windy washing day to the eclipse of August 2027. They draw themselves in the browser, move, and react to the pointer. Each one also has a ten-second film with sound.
 - **Tallow Street Hall:** sixteen halftone posters and ten animated teasers for the events of a hall that doesn't exist.
 
-**[See them in the gallery](https://omidiz.github.io/Posters/)**
+**[See them in the gallery](https://omidi-posters.pages.dev/)**
 
-<p><a href="https://omidiz.github.io/Posters/#wind"><img src="assets/live/wind.webp" width="16%" alt="wind poster"></a>
-<a href="https://omidiz.github.io/Posters/#starlings"><img src="assets/live/starlings.webp" width="16%" alt="starlings poster"></a>
-<a href="https://omidiz.github.io/Posters/#ants"><img src="assets/live/ants.webp" width="16%" alt="ants poster"></a>
-<a href="https://omidiz.github.io/Posters/#thunder"><img src="assets/live/thunder.webp" width="16%" alt="thunder poster"></a>
-<a href="https://omidiz.github.io/Posters/#waggle-dance"><img src="assets/live/waggle-dance.webp" width="16%" alt="waggle dance poster"></a>
-<a href="https://omidiz.github.io/Posters/#long-shadows"><img src="assets/live/long-shadows.webp" width="16%" alt="long shadows poster"></a></p>
-<p><a href="https://omidiz.github.io/Posters/#fireflies"><img src="assets/live/fireflies.webp" width="16%" alt="fireflies poster"></a>
-<a href="https://omidiz.github.io/Posters/#yawn"><img src="assets/live/yawn.webp" width="16%" alt="yawn poster"></a>
-<a href="https://omidiz.github.io/Posters/#low-tide"><img src="assets/live/low-tide.webp" width="16%" alt="low tide poster"></a>
-<a href="https://omidiz.github.io/Posters/#frost"><img src="assets/live/frost.webp" width="16%" alt="frost poster"></a>
-<a href="https://omidiz.github.io/Posters/#eclipse"><img src="assets/live/eclipse.webp" width="16%" alt="eclipse poster"></a>
-<a href="https://omidiz.github.io/Posters/#lichen"><img src="assets/live/lichen.webp" width="16%" alt="lichen poster"></a></p>
+<p><a href="https://omidi-posters.pages.dev/#wind"><img src="assets/live/wind.webp" width="16%" alt="wind poster"></a>
+<a href="https://omidi-posters.pages.dev/#starlings"><img src="assets/live/starlings.webp" width="16%" alt="starlings poster"></a>
+<a href="https://omidi-posters.pages.dev/#ants"><img src="assets/live/ants.webp" width="16%" alt="ants poster"></a>
+<a href="https://omidi-posters.pages.dev/#thunder"><img src="assets/live/thunder.webp" width="16%" alt="thunder poster"></a>
+<a href="https://omidi-posters.pages.dev/#waggle-dance"><img src="assets/live/waggle-dance.webp" width="16%" alt="waggle dance poster"></a>
+<a href="https://omidi-posters.pages.dev/#long-shadows"><img src="assets/live/long-shadows.webp" width="16%" alt="long shadows poster"></a></p>
+<p><a href="https://omidi-posters.pages.dev/#fireflies"><img src="assets/live/fireflies.webp" width="16%" alt="fireflies poster"></a>
+<a href="https://omidi-posters.pages.dev/#yawn"><img src="assets/live/yawn.webp" width="16%" alt="yawn poster"></a>
+<a href="https://omidi-posters.pages.dev/#low-tide"><img src="assets/live/low-tide.webp" width="16%" alt="low tide poster"></a>
+<a href="https://omidi-posters.pages.dev/#frost"><img src="assets/live/frost.webp" width="16%" alt="frost poster"></a>
+<a href="https://omidi-posters.pages.dev/#eclipse"><img src="assets/live/eclipse.webp" width="16%" alt="eclipse poster"></a>
+<a href="https://omidi-posters.pages.dev/#lichen"><img src="assets/live/lichen.webp" width="16%" alt="lichen poster"></a></p>
 <p><a href="posters/01-wax.png"><img src="assets/posters/01-wax.webp" width="12%" alt="wax poster"></a>
 <a href="posters/02-sardine-supper.png"><img src="assets/posters/02-sardine-supper.webp" width="12%" alt="sardine supper poster"></a>
 <a href="posters/03-late-show.png"><img src="assets/posters/03-late-show.webp" width="12%" alt="late show poster"></a>
@@ -46,6 +46,7 @@ Two series of posters, all drawn by code.
 | [`teasers/`](teasers) | 22 ten-second vertical videos with sound (1080 × 1920, 30 fps), each with a cover image: ten for the hall, and one for every live poster in `happening-anyway/` |
 | [`source/`](source) | The code that draws all of the above |
 | `index.html`, `site.js`, `data.js`, `assets/` | The gallery page and its smaller copies of the files |
+| [`functions/`](functions), [`server/`](server) | The website's server: the shared wall, the message form and the videos |
 
 ## How the live posters work
 
@@ -83,6 +84,40 @@ The events are real, so here is where the facts on four of them come from:
   [`art.py`](source/art.py) turns the shading into dots on a rotated grid, and a flat second colour is printed slightly out of line underneath.
 - **Teasers.** The dots are worked out again for all 300 frames. The object moves while the dot grid stays fixed to the page, so it looks printed and not like a picture being dragged around.
 - **Sound.** Every soundtrack is synthesised in NumPy: no samples or recordings. Low notes plays Bach and Sunny opens with Grieg's *Morning Mood*, both long out of copyright.
+
+## How the website works
+
+The page is plain HTML, CSS and JavaScript with no framework. [Cloudflare Pages](https://developers.cloudflare.com/pages/) hosts it. Every push to `main` runs [`build.sh`](build.sh), which copies what visitors need into `dist/`, and puts it online.
+
+- **The shared wall.** A live poster is fully described by its name and one number. When a visitor hangs one, [`functions/api/wall.js`](functions/api/wall.js) keeps those two in a D1 (SQLite) database, and every other visitor's browser draws the poster again from them. No pictures are uploaded, so nobody can hang anything that isn't a poster.
+- **Messages.** The form goes through [`functions/api/message.js`](functions/api/message.js), which checks the text and asks [Turnstile](https://developers.cloudflare.com/turnstile/) whether a person sent it. They are read at `/inbox` with a key and deleted after a year.
+- **Limits.** A dozen posters and five messages per visitor a day. Visitors are counted by a salted hash that changes daily, so no addresses are stored.
+- **Videos.** iPhones ask for a video in pieces, which static hosting doesn't offer, so [`functions/teasers/`](functions/teasers) cuts them.
+- **Headers.** [`_headers`](_headers) allows scripts only from the site and Turnstile, forces HTTPS and sets how long files are cached.
+
+To run it on your own machine:
+
+```bash
+printf 'TURNSTILE_SECRET=1x0000000000000000000000000000000AA\nINBOX_KEY=local-key\nSALT=local\nLOCAL=yes\n' > .dev.vars
+```
+
+```bash
+TURNSTILE_KEY=1x00000000000000000000AA ./build.sh
+```
+
+```bash
+npx wrangler d1 execute posters --local --file server/schema.sql
+```
+
+```bash
+npx wrangler pages dev dist
+```
+
+With that running, this checks the server, including what it must refuse:
+
+```bash
+node server/test.mjs http://localhost:8788 local
+```
 
 ## Make them yourself
 

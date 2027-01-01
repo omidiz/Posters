@@ -1,0 +1,10 @@
+# Cloudflare Pages: the site in dist/, the functions in functions/, and one D1 database
+name = "omidi-posters"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "posters"
+database_id = "d4b446d3-28d6-4331-be5e-3ef0c73c8b45"
+# Secrets, set in the dashboard: TURNSTILE_SECRET, INBOX_KEY, SALT
